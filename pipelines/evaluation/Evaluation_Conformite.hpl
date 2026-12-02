@@ -1,0 +1,4424 @@
+<?xml version='1.0' encoding='utf-8'?>
+<pipeline>
+  <info>
+    <name>Evaluation_Conformite</name>
+    <name_sync_with_filename>Y</name_sync_with_filename>
+    <description>M15-M25 : respect du format attendu (sur les valeurs non vides)</description>
+    <extended_description />
+    <pipeline_version />
+    <pipeline_type>Normal</pipeline_type>
+    <pipeline_status>0</pipeline_status>
+    <parameters>
+      <parameter>
+        <name>PHASE</name>
+        <default_value>avant</default_value>
+        <description>avant ou apres amelioration</description>
+      </parameter>
+      <parameter>
+        <name>DOSSIER</name>
+        <default_value>sources</default_value>
+        <description>sources (brutes) ou ameliore</description>
+      </parameter>
+    </parameters>
+    <capture_transform_performance>N</capture_transform_performance>
+    <transform_performance_capturing_delay>1000</transform_performance_capturing_delay>
+    <transform_performance_capturing_size_limit>100</transform_performance_capturing_size_limit>
+    <created_user>-</created_user>
+    <created_date>2026/11/29 13:00:00.000</created_date>
+    <modified_user>-</modified_user>
+    <modified_date>2026/11/29 13:00:00.000</modified_date>
+  </info>
+  <notepads />
+  <transform>
+    <type>CSVInput</type>
+    <name>Lire Consommation Paris</name>
+    <filename>${PROJECT_HOME}/data/${DOSSIER}/consommation_paris.csv</filename>
+    <include_filename>N</include_filename>
+    <rownum_field />
+    <header>Y</header>
+    <separator>;</separator>
+    <enclosure>"</enclosure>
+    <buffer_size>50000</buffer_size>
+    <lazy_conversion>N</lazy_conversion>
+    <add_filename_result>N</add_filename_result>
+    <parallel>N</parallel>
+    <encoding>UTF-8</encoding>
+    <newline_possible>N</newline_possible>
+    <schemaDefinition />
+    <ignoreFields>N</ignoreFields>
+    <fields>
+      <field>
+        <name>ID_Adr</name>
+        <length>-1</length>
+        <type>String</type>
+        <format />
+        <trim_type>both</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>N</name>
+        <length>-1</length>
+        <type>String</type>
+        <format />
+        <trim_type>both</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>Nom_Rue</name>
+        <length>-1</length>
+        <type>String</type>
+        <format />
+        <trim_type>both</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>Code_Postal</name>
+        <length>-1</length>
+        <type>String</type>
+        <format />
+        <trim_type>both</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>NB_KW_Jour</name>
+        <length>-1</length>
+        <type>Number</type>
+        <format />
+        <trim_type>both</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>80</xloc>
+      <yloc>80</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>RegexEval</type>
+    <name>Format M15</name>
+    <script>750[0-9]{2}</script>
+    <matcher>Code_Postal</matcher>
+    <resultfieldname>fmt</resultfieldname>
+    <usevar>N</usevar>
+    <allowcapturegroups>N</allowcapturegroups>
+    <replacefields>N</replacefields>
+    <canoneq>N</canoneq>
+    <caseinsensitive>N</caseinsensitive>
+    <comment>N</comment>
+    <dotall>N</dotall>
+    <multiline>N</multiline>
+    <unicode>N</unicode>
+    <unix>N</unix>
+    <fields>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>320</xloc>
+      <yloc>80</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Tester M15</name>
+    <formulas>
+      <formula>
+        <field_name>ok</field_name>
+        <formula>IF(ISBLANK([Code_Postal]),0,IF([fmt],1,0))</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>tot</field_name>
+        <formula>IF(ISBLANK([Code_Postal]),0,1)</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>560</xloc>
+      <yloc>80</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>MemoryGroupBy</type>
+    <name>Compter M15</name>
+    <group />
+    <fields>
+      <field>
+        <aggregate>s_ok</aggregate>
+        <subject>ok</subject>
+        <type>SUM</type>
+        <valuefield />
+      </field>
+      <field>
+        <aggregate>s_tot</aggregate>
+        <subject>tot</subject>
+        <type>SUM</type>
+        <valuefield />
+      </field>
+    </fields>
+    <give_back_row>Y</give_back_row>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>800</xloc>
+      <yloc>80</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Score M15</name>
+    <formulas>
+      <formula>
+        <field_name>ID</field_name>
+        <formula>"M15"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Facteur</field_name>
+        <formula>"Conformité"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Source</field_name>
+        <formula>"S1 Paris"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Objet</field_name>
+        <formula>"Consommation.Code_Postal"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Regle</field_name>
+        <formula>"750 + 2 chiffres"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Nb_OK</field_name>
+        <formula>IF(ISBLANK([s_ok]),0,[s_ok])</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Nb_Total</field_name>
+        <formula>IF(ISBLANK([s_tot]),0,[s_tot])</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Score</field_name>
+        <formula>IF(OR(ISBLANK([s_tot]),[s_tot]=0),1,IF(ISBLANK([s_ok]),0,[s_ok])/[s_tot])</formula>
+        <value_type>1</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Detail</field_name>
+        <formula>""</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1040</xloc>
+      <yloc>80</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>SelectValues</type>
+    <name>Ligne M15</name>
+    <fields>
+      <field>
+        <name>ID</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Facteur</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Source</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Objet</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Regle</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Nb_OK</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Nb_Total</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Score</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Detail</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <select_unspecified>N</select_unspecified>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1280</xloc>
+      <yloc>80</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>CSVInput</type>
+    <name>Lire Consommation Evry</name>
+    <filename>${PROJECT_HOME}/data/${DOSSIER}/consommation_evry.csv</filename>
+    <include_filename>N</include_filename>
+    <rownum_field />
+    <header>Y</header>
+    <separator>;</separator>
+    <enclosure>"</enclosure>
+    <buffer_size>50000</buffer_size>
+    <lazy_conversion>N</lazy_conversion>
+    <add_filename_result>N</add_filename_result>
+    <parallel>N</parallel>
+    <encoding>UTF-8</encoding>
+    <newline_possible>N</newline_possible>
+    <schemaDefinition />
+    <ignoreFields>N</ignoreFields>
+    <fields>
+      <field>
+        <name>ID_Adr</name>
+        <length>-1</length>
+        <type>String</type>
+        <format />
+        <trim_type>both</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>N</name>
+        <length>-1</length>
+        <type>String</type>
+        <format />
+        <trim_type>both</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>Nom_Rue</name>
+        <length>-1</length>
+        <type>String</type>
+        <format />
+        <trim_type>both</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>Code_Postal</name>
+        <length>-1</length>
+        <type>String</type>
+        <format />
+        <trim_type>both</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>NB_KW_Jour</name>
+        <length>-1</length>
+        <type>Number</type>
+        <format />
+        <trim_type>both</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>80</xloc>
+      <yloc>176</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>RegexEval</type>
+    <name>Format M16</name>
+    <script>91[0-9]{3}</script>
+    <matcher>Code_Postal</matcher>
+    <resultfieldname>fmt</resultfieldname>
+    <usevar>N</usevar>
+    <allowcapturegroups>N</allowcapturegroups>
+    <replacefields>N</replacefields>
+    <canoneq>N</canoneq>
+    <caseinsensitive>N</caseinsensitive>
+    <comment>N</comment>
+    <dotall>N</dotall>
+    <multiline>N</multiline>
+    <unicode>N</unicode>
+    <unix>N</unix>
+    <fields>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>320</xloc>
+      <yloc>176</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Tester M16</name>
+    <formulas>
+      <formula>
+        <field_name>ok</field_name>
+        <formula>IF(ISBLANK([Code_Postal]),0,IF([fmt],1,0))</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>tot</field_name>
+        <formula>IF(ISBLANK([Code_Postal]),0,1)</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>560</xloc>
+      <yloc>176</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>MemoryGroupBy</type>
+    <name>Compter M16</name>
+    <group />
+    <fields>
+      <field>
+        <aggregate>s_ok</aggregate>
+        <subject>ok</subject>
+        <type>SUM</type>
+        <valuefield />
+      </field>
+      <field>
+        <aggregate>s_tot</aggregate>
+        <subject>tot</subject>
+        <type>SUM</type>
+        <valuefield />
+      </field>
+    </fields>
+    <give_back_row>Y</give_back_row>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>800</xloc>
+      <yloc>176</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Score M16</name>
+    <formulas>
+      <formula>
+        <field_name>ID</field_name>
+        <formula>"M16"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Facteur</field_name>
+        <formula>"Conformité"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Source</field_name>
+        <formula>"S2 Evry"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Objet</field_name>
+        <formula>"Consommation.Code_Postal"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Regle</field_name>
+        <formula>"91 + 3 chiffres"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Nb_OK</field_name>
+        <formula>IF(ISBLANK([s_ok]),0,[s_ok])</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Nb_Total</field_name>
+        <formula>IF(ISBLANK([s_tot]),0,[s_tot])</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Score</field_name>
+        <formula>IF(OR(ISBLANK([s_tot]),[s_tot]=0),1,IF(ISBLANK([s_ok]),0,[s_ok])/[s_tot])</formula>
+        <value_type>1</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Detail</field_name>
+        <formula>""</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1040</xloc>
+      <yloc>176</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>SelectValues</type>
+    <name>Ligne M16</name>
+    <fields>
+      <field>
+        <name>ID</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Facteur</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Source</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Objet</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Regle</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Nb_OK</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Nb_Total</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Score</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Detail</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <select_unspecified>N</select_unspecified>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1280</xloc>
+      <yloc>176</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>CSVInput</type>
+    <name>Lire Population Paris</name>
+    <filename>${PROJECT_HOME}/data/${DOSSIER}/population_paris.csv</filename>
+    <include_filename>N</include_filename>
+    <rownum_field />
+    <header>Y</header>
+    <separator>;</separator>
+    <enclosure>"</enclosure>
+    <buffer_size>50000</buffer_size>
+    <lazy_conversion>N</lazy_conversion>
+    <add_filename_result>N</add_filename_result>
+    <parallel>N</parallel>
+    <encoding>UTF-8</encoding>
+    <newline_possible>N</newline_possible>
+    <schemaDefinition />
+    <ignoreFields>N</ignoreFields>
+    <fields>
+      <field>
+        <name>ID_Personne</name>
+        <length>-1</length>
+        <type>String</type>
+        <format />
+        <trim_type>both</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>Nom</name>
+        <length>-1</length>
+        <type>String</type>
+        <format />
+        <trim_type>both</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>Prenom</name>
+        <length>-1</length>
+        <type>String</type>
+        <format />
+        <trim_type>both</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>Adresse</name>
+        <length>-1</length>
+        <type>String</type>
+        <format />
+        <trim_type>both</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>CSP</name>
+        <length>-1</length>
+        <type>String</type>
+        <format />
+        <trim_type>both</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>80</xloc>
+      <yloc>272</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>RegexEval</type>
+    <name>Format M17</name>
+    <script>[1-6]</script>
+    <matcher>CSP</matcher>
+    <resultfieldname>fmt</resultfieldname>
+    <usevar>N</usevar>
+    <allowcapturegroups>N</allowcapturegroups>
+    <replacefields>N</replacefields>
+    <canoneq>N</canoneq>
+    <caseinsensitive>N</caseinsensitive>
+    <comment>N</comment>
+    <dotall>N</dotall>
+    <multiline>N</multiline>
+    <unicode>N</unicode>
+    <unix>N</unix>
+    <fields>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>320</xloc>
+      <yloc>272</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Tester M17</name>
+    <formulas>
+      <formula>
+        <field_name>ok</field_name>
+        <formula>IF(ISBLANK([CSP]),0,IF([fmt],1,0))</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>tot</field_name>
+        <formula>IF(ISBLANK([CSP]),0,1)</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>560</xloc>
+      <yloc>272</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>MemoryGroupBy</type>
+    <name>Compter M17</name>
+    <group />
+    <fields>
+      <field>
+        <aggregate>s_ok</aggregate>
+        <subject>ok</subject>
+        <type>SUM</type>
+        <valuefield />
+      </field>
+      <field>
+        <aggregate>s_tot</aggregate>
+        <subject>tot</subject>
+        <type>SUM</type>
+        <valuefield />
+      </field>
+    </fields>
+    <give_back_row>Y</give_back_row>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>800</xloc>
+      <yloc>272</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Score M17</name>
+    <formulas>
+      <formula>
+        <field_name>ID</field_name>
+        <formula>"M17"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Facteur</field_name>
+        <formula>"Conformité"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Source</field_name>
+        <formula>"S1 Paris"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Objet</field_name>
+        <formula>"Population.CSP"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Regle</field_name>
+        <formula>"code de 1 à 6 (S3)"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Nb_OK</field_name>
+        <formula>IF(ISBLANK([s_ok]),0,[s_ok])</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Nb_Total</field_name>
+        <formula>IF(ISBLANK([s_tot]),0,[s_tot])</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Score</field_name>
+        <formula>IF(OR(ISBLANK([s_tot]),[s_tot]=0),1,IF(ISBLANK([s_ok]),0,[s_ok])/[s_tot])</formula>
+        <value_type>1</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Detail</field_name>
+        <formula>""</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1040</xloc>
+      <yloc>272</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>SelectValues</type>
+    <name>Ligne M17</name>
+    <fields>
+      <field>
+        <name>ID</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Facteur</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Source</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Objet</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Regle</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Nb_OK</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Nb_Total</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Score</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Detail</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <select_unspecified>N</select_unspecified>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1280</xloc>
+      <yloc>272</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>CSVInput</type>
+    <name>Lire Population Evry</name>
+    <filename>${PROJECT_HOME}/data/${DOSSIER}/population_evry.csv</filename>
+    <include_filename>N</include_filename>
+    <rownum_field />
+    <header>Y</header>
+    <separator>;</separator>
+    <enclosure>"</enclosure>
+    <buffer_size>50000</buffer_size>
+    <lazy_conversion>N</lazy_conversion>
+    <add_filename_result>N</add_filename_result>
+    <parallel>N</parallel>
+    <encoding>UTF-8</encoding>
+    <newline_possible>N</newline_possible>
+    <schemaDefinition />
+    <ignoreFields>N</ignoreFields>
+    <fields>
+      <field>
+        <name>ID_Personne</name>
+        <length>-1</length>
+        <type>String</type>
+        <format />
+        <trim_type>both</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>Nom</name>
+        <length>-1</length>
+        <type>String</type>
+        <format />
+        <trim_type>both</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>Prenom</name>
+        <length>-1</length>
+        <type>String</type>
+        <format />
+        <trim_type>both</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>Adresse</name>
+        <length>-1</length>
+        <type>String</type>
+        <format />
+        <trim_type>both</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>CSP</name>
+        <length>-1</length>
+        <type>String</type>
+        <format />
+        <trim_type>both</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>80</xloc>
+      <yloc>368</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>RegexEval</type>
+    <name>Format M18</name>
+    <script>[1-6]</script>
+    <matcher>CSP</matcher>
+    <resultfieldname>fmt</resultfieldname>
+    <usevar>N</usevar>
+    <allowcapturegroups>N</allowcapturegroups>
+    <replacefields>N</replacefields>
+    <canoneq>N</canoneq>
+    <caseinsensitive>N</caseinsensitive>
+    <comment>N</comment>
+    <dotall>N</dotall>
+    <multiline>N</multiline>
+    <unicode>N</unicode>
+    <unix>N</unix>
+    <fields>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>320</xloc>
+      <yloc>368</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Tester M18</name>
+    <formulas>
+      <formula>
+        <field_name>ok</field_name>
+        <formula>IF(ISBLANK([CSP]),0,IF([fmt],1,0))</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>tot</field_name>
+        <formula>IF(ISBLANK([CSP]),0,1)</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>560</xloc>
+      <yloc>368</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>MemoryGroupBy</type>
+    <name>Compter M18</name>
+    <group />
+    <fields>
+      <field>
+        <aggregate>s_ok</aggregate>
+        <subject>ok</subject>
+        <type>SUM</type>
+        <valuefield />
+      </field>
+      <field>
+        <aggregate>s_tot</aggregate>
+        <subject>tot</subject>
+        <type>SUM</type>
+        <valuefield />
+      </field>
+    </fields>
+    <give_back_row>Y</give_back_row>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>800</xloc>
+      <yloc>368</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Score M18</name>
+    <formulas>
+      <formula>
+        <field_name>ID</field_name>
+        <formula>"M18"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Facteur</field_name>
+        <formula>"Conformité"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Source</field_name>
+        <formula>"S2 Evry"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Objet</field_name>
+        <formula>"Population.CSP"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Regle</field_name>
+        <formula>"code de 1 à 6 (S3)"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Nb_OK</field_name>
+        <formula>IF(ISBLANK([s_ok]),0,[s_ok])</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Nb_Total</field_name>
+        <formula>IF(ISBLANK([s_tot]),0,[s_tot])</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Score</field_name>
+        <formula>IF(OR(ISBLANK([s_tot]),[s_tot]=0),1,IF(ISBLANK([s_ok]),0,[s_ok])/[s_tot])</formula>
+        <value_type>1</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Detail</field_name>
+        <formula>""</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1040</xloc>
+      <yloc>368</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>SelectValues</type>
+    <name>Ligne M18</name>
+    <fields>
+      <field>
+        <name>ID</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Facteur</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Source</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Objet</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Regle</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Nb_OK</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Nb_Total</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Score</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Detail</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <select_unspecified>N</select_unspecified>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1280</xloc>
+      <yloc>368</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>RegexEval</type>
+    <name>Format M19</name>
+    <script>[^,]+,\s*([0-9]{5}\s*,\s*)?[0-9]+[A-Za-z]*\s+\S.*</script>
+    <matcher>Adresse</matcher>
+    <resultfieldname>fmt</resultfieldname>
+    <usevar>N</usevar>
+    <allowcapturegroups>N</allowcapturegroups>
+    <replacefields>N</replacefields>
+    <canoneq>N</canoneq>
+    <caseinsensitive>N</caseinsensitive>
+    <comment>N</comment>
+    <dotall>N</dotall>
+    <multiline>N</multiline>
+    <unicode>N</unicode>
+    <unix>N</unix>
+    <fields>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>320</xloc>
+      <yloc>464</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Tester M19</name>
+    <formulas>
+      <formula>
+        <field_name>ok</field_name>
+        <formula>IF(ISBLANK([Adresse]),0,IF([fmt],1,0))</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>tot</field_name>
+        <formula>IF(ISBLANK([Adresse]),0,1)</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>560</xloc>
+      <yloc>464</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>MemoryGroupBy</type>
+    <name>Compter M19</name>
+    <group />
+    <fields>
+      <field>
+        <aggregate>s_ok</aggregate>
+        <subject>ok</subject>
+        <type>SUM</type>
+        <valuefield />
+      </field>
+      <field>
+        <aggregate>s_tot</aggregate>
+        <subject>tot</subject>
+        <type>SUM</type>
+        <valuefield />
+      </field>
+    </fields>
+    <give_back_row>Y</give_back_row>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>800</xloc>
+      <yloc>464</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Score M19</name>
+    <formulas>
+      <formula>
+        <field_name>ID</field_name>
+        <formula>"M19"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Facteur</field_name>
+        <formula>"Conformité"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Source</field_name>
+        <formula>"S1 Paris"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Objet</field_name>
+        <formula>"Population.Adresse"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Regle</field_name>
+        <formula>"ville, (code postal,) numéro voie"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Nb_OK</field_name>
+        <formula>IF(ISBLANK([s_ok]),0,[s_ok])</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Nb_Total</field_name>
+        <formula>IF(ISBLANK([s_tot]),0,[s_tot])</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Score</field_name>
+        <formula>IF(OR(ISBLANK([s_tot]),[s_tot]=0),1,IF(ISBLANK([s_ok]),0,[s_ok])/[s_tot])</formula>
+        <value_type>1</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Detail</field_name>
+        <formula>""</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1040</xloc>
+      <yloc>464</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>SelectValues</type>
+    <name>Ligne M19</name>
+    <fields>
+      <field>
+        <name>ID</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Facteur</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Source</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Objet</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Regle</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Nb_OK</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Nb_Total</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Score</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Detail</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <select_unspecified>N</select_unspecified>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1280</xloc>
+      <yloc>464</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>RegexEval</type>
+    <name>Format M20</name>
+    <script>[^,]+,\s*([0-9]{5}\s*,\s*)?[0-9]+[A-Za-z]*\s+\S.*</script>
+    <matcher>Adresse</matcher>
+    <resultfieldname>fmt</resultfieldname>
+    <usevar>N</usevar>
+    <allowcapturegroups>N</allowcapturegroups>
+    <replacefields>N</replacefields>
+    <canoneq>N</canoneq>
+    <caseinsensitive>N</caseinsensitive>
+    <comment>N</comment>
+    <dotall>N</dotall>
+    <multiline>N</multiline>
+    <unicode>N</unicode>
+    <unix>N</unix>
+    <fields>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>320</xloc>
+      <yloc>560</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Tester M20</name>
+    <formulas>
+      <formula>
+        <field_name>ok</field_name>
+        <formula>IF(ISBLANK([Adresse]),0,IF([fmt],1,0))</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>tot</field_name>
+        <formula>IF(ISBLANK([Adresse]),0,1)</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>560</xloc>
+      <yloc>560</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>MemoryGroupBy</type>
+    <name>Compter M20</name>
+    <group />
+    <fields>
+      <field>
+        <aggregate>s_ok</aggregate>
+        <subject>ok</subject>
+        <type>SUM</type>
+        <valuefield />
+      </field>
+      <field>
+        <aggregate>s_tot</aggregate>
+        <subject>tot</subject>
+        <type>SUM</type>
+        <valuefield />
+      </field>
+    </fields>
+    <give_back_row>Y</give_back_row>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>800</xloc>
+      <yloc>560</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Score M20</name>
+    <formulas>
+      <formula>
+        <field_name>ID</field_name>
+        <formula>"M20"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Facteur</field_name>
+        <formula>"Conformité"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Source</field_name>
+        <formula>"S2 Evry"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Objet</field_name>
+        <formula>"Population.Adresse"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Regle</field_name>
+        <formula>"ville, (code postal,) numéro voie"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Nb_OK</field_name>
+        <formula>IF(ISBLANK([s_ok]),0,[s_ok])</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Nb_Total</field_name>
+        <formula>IF(ISBLANK([s_tot]),0,[s_tot])</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Score</field_name>
+        <formula>IF(OR(ISBLANK([s_tot]),[s_tot]=0),1,IF(ISBLANK([s_ok]),0,[s_ok])/[s_tot])</formula>
+        <value_type>1</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Detail</field_name>
+        <formula>""</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1040</xloc>
+      <yloc>560</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>SelectValues</type>
+    <name>Ligne M20</name>
+    <fields>
+      <field>
+        <name>ID</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Facteur</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Source</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Objet</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Regle</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Nb_OK</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Nb_Total</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Score</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Detail</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <select_unspecified>N</select_unspecified>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1280</xloc>
+      <yloc>560</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>CSVInput</type>
+    <name>Lire IRIS</name>
+    <filename>${PROJECT_HOME}/data/${DOSSIER}/iris.csv</filename>
+    <include_filename>N</include_filename>
+    <rownum_field />
+    <header>Y</header>
+    <separator>;</separator>
+    <enclosure>"</enclosure>
+    <buffer_size>50000</buffer_size>
+    <lazy_conversion>N</lazy_conversion>
+    <add_filename_result>N</add_filename_result>
+    <parallel>N</parallel>
+    <encoding>UTF-8</encoding>
+    <newline_possible>N</newline_possible>
+    <schemaDefinition />
+    <ignoreFields>N</ignoreFields>
+    <fields>
+      <field>
+        <name>ID_Rue</name>
+        <length>-1</length>
+        <type>String</type>
+        <format />
+        <trim_type>both</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>ID_Ville</name>
+        <length>-1</length>
+        <type>String</type>
+        <format />
+        <trim_type>both</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>ID_IRIS</name>
+        <length>-1</length>
+        <type>String</type>
+        <format />
+        <trim_type>both</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>80</xloc>
+      <yloc>656</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>RegexEval</type>
+    <name>Format M21</name>
+    <script>(Paris|Evry-Courcouronnes)</script>
+    <matcher>ID_Ville</matcher>
+    <resultfieldname>fmt</resultfieldname>
+    <usevar>N</usevar>
+    <allowcapturegroups>N</allowcapturegroups>
+    <replacefields>N</replacefields>
+    <canoneq>N</canoneq>
+    <caseinsensitive>N</caseinsensitive>
+    <comment>N</comment>
+    <dotall>N</dotall>
+    <multiline>N</multiline>
+    <unicode>N</unicode>
+    <unix>N</unix>
+    <fields>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>320</xloc>
+      <yloc>656</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Tester M21</name>
+    <formulas>
+      <formula>
+        <field_name>ok</field_name>
+        <formula>IF(ISBLANK([ID_Ville]),0,IF([fmt],1,0))</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>tot</field_name>
+        <formula>IF(ISBLANK([ID_Ville]),0,1)</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>560</xloc>
+      <yloc>656</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>MemoryGroupBy</type>
+    <name>Compter M21</name>
+    <group />
+    <fields>
+      <field>
+        <aggregate>s_ok</aggregate>
+        <subject>ok</subject>
+        <type>SUM</type>
+        <valuefield />
+      </field>
+      <field>
+        <aggregate>s_tot</aggregate>
+        <subject>tot</subject>
+        <type>SUM</type>
+        <valuefield />
+      </field>
+    </fields>
+    <give_back_row>Y</give_back_row>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>800</xloc>
+      <yloc>656</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Score M21</name>
+    <formulas>
+      <formula>
+        <field_name>ID</field_name>
+        <formula>"M21"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Facteur</field_name>
+        <formula>"Conformité"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Source</field_name>
+        <formula>"S4 IRIS"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Objet</field_name>
+        <formula>"IRIS.ID_Ville"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Regle</field_name>
+        <formula>"Paris ou Evry-Courcouronnes"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Nb_OK</field_name>
+        <formula>IF(ISBLANK([s_ok]),0,[s_ok])</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Nb_Total</field_name>
+        <formula>IF(ISBLANK([s_tot]),0,[s_tot])</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Score</field_name>
+        <formula>IF(OR(ISBLANK([s_tot]),[s_tot]=0),1,IF(ISBLANK([s_ok]),0,[s_ok])/[s_tot])</formula>
+        <value_type>1</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Detail</field_name>
+        <formula>""</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1040</xloc>
+      <yloc>656</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>SelectValues</type>
+    <name>Ligne M21</name>
+    <fields>
+      <field>
+        <name>ID</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Facteur</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Source</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Objet</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Regle</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Nb_OK</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Nb_Total</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Score</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Detail</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <select_unspecified>N</select_unspecified>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1280</xloc>
+      <yloc>656</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>RegexEval</type>
+    <name>Type de voie M22</name>
+    <script>(RUE|BOULEVARD|BD|AVENUE|AV|PLACE|SQUARE|ALLEE|ALLÉE|IMPASSE|CHEMIN|QUAI)\s.*</script>
+    <matcher>ID_Rue</matcher>
+    <resultfieldname>a_type</resultfieldname>
+    <usevar>N</usevar>
+    <allowcapturegroups>N</allowcapturegroups>
+    <replacefields>N</replacefields>
+    <canoneq>N</canoneq>
+    <caseinsensitive>Y</caseinsensitive>
+    <comment>N</comment>
+    <dotall>N</dotall>
+    <multiline>N</multiline>
+    <unicode>Y</unicode>
+    <unix>N</unix>
+    <fields>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>320</xloc>
+      <yloc>752</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Tester M22</name>
+    <formulas>
+      <formula>
+        <field_name>ok</field_name>
+        <formula>IF(ISBLANK([ID_Rue]),0,IF(AND(EXACT(UPPER([ID_Rue]),[ID_Rue]),NOT([a_type])),1,0))</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>tot</field_name>
+        <formula>IF(ISBLANK([ID_Rue]),0,1)</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>560</xloc>
+      <yloc>752</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>MemoryGroupBy</type>
+    <name>Compter M22</name>
+    <group />
+    <fields>
+      <field>
+        <aggregate>s_ok</aggregate>
+        <subject>ok</subject>
+        <type>SUM</type>
+        <valuefield />
+      </field>
+      <field>
+        <aggregate>s_tot</aggregate>
+        <subject>tot</subject>
+        <type>SUM</type>
+        <valuefield />
+      </field>
+    </fields>
+    <give_back_row>Y</give_back_row>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>800</xloc>
+      <yloc>752</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Score M22</name>
+    <formulas>
+      <formula>
+        <field_name>ID</field_name>
+        <formula>"M22"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Facteur</field_name>
+        <formula>"Conformité"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Source</field_name>
+        <formula>"S4 IRIS"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Objet</field_name>
+        <formula>"IRIS.ID_Rue"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Regle</field_name>
+        <formula>"majuscules, sans type de voie"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Nb_OK</field_name>
+        <formula>IF(ISBLANK([s_ok]),0,[s_ok])</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Nb_Total</field_name>
+        <formula>IF(ISBLANK([s_tot]),0,[s_tot])</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Score</field_name>
+        <formula>IF(OR(ISBLANK([s_tot]),[s_tot]=0),1,IF(ISBLANK([s_ok]),0,[s_ok])/[s_tot])</formula>
+        <value_type>1</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Detail</field_name>
+        <formula>""</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1040</xloc>
+      <yloc>752</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>SelectValues</type>
+    <name>Ligne M22</name>
+    <fields>
+      <field>
+        <name>ID</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Facteur</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Source</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Objet</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Regle</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Nb_OK</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Nb_Total</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Score</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Detail</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <select_unspecified>N</select_unspecified>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1280</xloc>
+      <yloc>752</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>RegexEval</type>
+    <name>Type de voie M23</name>
+    <script>(RUE|BOULEVARD|BD|AVENUE|AV|PLACE|SQUARE|ALLEE|ALLÉE|IMPASSE|CHEMIN|QUAI)\s.*</script>
+    <matcher>Nom_Rue</matcher>
+    <resultfieldname>a_type</resultfieldname>
+    <usevar>N</usevar>
+    <allowcapturegroups>N</allowcapturegroups>
+    <replacefields>N</replacefields>
+    <canoneq>N</canoneq>
+    <caseinsensitive>Y</caseinsensitive>
+    <comment>N</comment>
+    <dotall>N</dotall>
+    <multiline>N</multiline>
+    <unicode>Y</unicode>
+    <unix>N</unix>
+    <fields>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>320</xloc>
+      <yloc>848</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Tester M23</name>
+    <formulas>
+      <formula>
+        <field_name>ok</field_name>
+        <formula>IF(ISBLANK([Nom_Rue]),0,IF(AND(EXACT(UPPER([Nom_Rue]),[Nom_Rue]),NOT([a_type])),1,0))</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>tot</field_name>
+        <formula>IF(ISBLANK([Nom_Rue]),0,1)</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>560</xloc>
+      <yloc>848</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>MemoryGroupBy</type>
+    <name>Compter M23</name>
+    <group />
+    <fields>
+      <field>
+        <aggregate>s_ok</aggregate>
+        <subject>ok</subject>
+        <type>SUM</type>
+        <valuefield />
+      </field>
+      <field>
+        <aggregate>s_tot</aggregate>
+        <subject>tot</subject>
+        <type>SUM</type>
+        <valuefield />
+      </field>
+    </fields>
+    <give_back_row>Y</give_back_row>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>800</xloc>
+      <yloc>848</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Score M23</name>
+    <formulas>
+      <formula>
+        <field_name>ID</field_name>
+        <formula>"M23"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Facteur</field_name>
+        <formula>"Conformité"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Source</field_name>
+        <formula>"S1 Paris"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Objet</field_name>
+        <formula>"Consommation.Nom_Rue"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Regle</field_name>
+        <formula>"majuscules, sans type de voie"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Nb_OK</field_name>
+        <formula>IF(ISBLANK([s_ok]),0,[s_ok])</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Nb_Total</field_name>
+        <formula>IF(ISBLANK([s_tot]),0,[s_tot])</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Score</field_name>
+        <formula>IF(OR(ISBLANK([s_tot]),[s_tot]=0),1,IF(ISBLANK([s_ok]),0,[s_ok])/[s_tot])</formula>
+        <value_type>1</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Detail</field_name>
+        <formula>""</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1040</xloc>
+      <yloc>848</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>SelectValues</type>
+    <name>Ligne M23</name>
+    <fields>
+      <field>
+        <name>ID</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Facteur</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Source</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Objet</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Regle</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Nb_OK</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Nb_Total</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Score</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Detail</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <select_unspecified>N</select_unspecified>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1280</xloc>
+      <yloc>848</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>RegexEval</type>
+    <name>Type de voie M24</name>
+    <script>(RUE|BOULEVARD|BD|AVENUE|AV|PLACE|SQUARE|ALLEE|ALLÉE|IMPASSE|CHEMIN|QUAI)\s.*</script>
+    <matcher>Nom_Rue</matcher>
+    <resultfieldname>a_type</resultfieldname>
+    <usevar>N</usevar>
+    <allowcapturegroups>N</allowcapturegroups>
+    <replacefields>N</replacefields>
+    <canoneq>N</canoneq>
+    <caseinsensitive>Y</caseinsensitive>
+    <comment>N</comment>
+    <dotall>N</dotall>
+    <multiline>N</multiline>
+    <unicode>Y</unicode>
+    <unix>N</unix>
+    <fields>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>320</xloc>
+      <yloc>944</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Tester M24</name>
+    <formulas>
+      <formula>
+        <field_name>ok</field_name>
+        <formula>IF(ISBLANK([Nom_Rue]),0,IF(AND(EXACT(UPPER([Nom_Rue]),[Nom_Rue]),NOT([a_type])),1,0))</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>tot</field_name>
+        <formula>IF(ISBLANK([Nom_Rue]),0,1)</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>560</xloc>
+      <yloc>944</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>MemoryGroupBy</type>
+    <name>Compter M24</name>
+    <group />
+    <fields>
+      <field>
+        <aggregate>s_ok</aggregate>
+        <subject>ok</subject>
+        <type>SUM</type>
+        <valuefield />
+      </field>
+      <field>
+        <aggregate>s_tot</aggregate>
+        <subject>tot</subject>
+        <type>SUM</type>
+        <valuefield />
+      </field>
+    </fields>
+    <give_back_row>Y</give_back_row>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>800</xloc>
+      <yloc>944</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Score M24</name>
+    <formulas>
+      <formula>
+        <field_name>ID</field_name>
+        <formula>"M24"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Facteur</field_name>
+        <formula>"Conformité"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Source</field_name>
+        <formula>"S2 Evry"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Objet</field_name>
+        <formula>"Consommation.Nom_Rue"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Regle</field_name>
+        <formula>"majuscules, sans type de voie"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Nb_OK</field_name>
+        <formula>IF(ISBLANK([s_ok]),0,[s_ok])</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Nb_Total</field_name>
+        <formula>IF(ISBLANK([s_tot]),0,[s_tot])</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Score</field_name>
+        <formula>IF(OR(ISBLANK([s_tot]),[s_tot]=0),1,IF(ISBLANK([s_ok]),0,[s_ok])/[s_tot])</formula>
+        <value_type>1</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Detail</field_name>
+        <formula>""</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1040</xloc>
+      <yloc>944</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>SelectValues</type>
+    <name>Ligne M24</name>
+    <fields>
+      <field>
+        <name>ID</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Facteur</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Source</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Objet</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Regle</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Nb_OK</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Nb_Total</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Score</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Detail</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <select_unspecified>N</select_unspecified>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1280</xloc>
+      <yloc>944</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>CSVInput</type>
+    <name>Lire CSP</name>
+    <filename>${PROJECT_HOME}/data/${DOSSIER}/csp.csv</filename>
+    <include_filename>N</include_filename>
+    <rownum_field />
+    <header>Y</header>
+    <separator>;</separator>
+    <enclosure>"</enclosure>
+    <buffer_size>50000</buffer_size>
+    <lazy_conversion>N</lazy_conversion>
+    <add_filename_result>N</add_filename_result>
+    <parallel>N</parallel>
+    <encoding>UTF-8</encoding>
+    <newline_possible>N</newline_possible>
+    <schemaDefinition />
+    <ignoreFields>N</ignoreFields>
+    <fields>
+      <field>
+        <name>ID_CSP</name>
+        <length>-1</length>
+        <type>String</type>
+        <format />
+        <trim_type>both</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>Desc</name>
+        <length>-1</length>
+        <type>String</type>
+        <format />
+        <trim_type>both</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>Salaire_Moyen</name>
+        <length>-1</length>
+        <type>Integer</type>
+        <format>#</format>
+        <trim_type>both</trim_type>
+        <precision>0</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>Salaire_Min</name>
+        <length>-1</length>
+        <type>String</type>
+        <format />
+        <trim_type>both</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>Salaire_Max</name>
+        <length>-1</length>
+        <type>String</type>
+        <format />
+        <trim_type>both</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>80</xloc>
+      <yloc>1040</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>RegexEval</type>
+    <name>Format M25 min</name>
+    <script>[0-9]+</script>
+    <matcher>Salaire_Min</matcher>
+    <resultfieldname>fmin</resultfieldname>
+    <usevar>N</usevar>
+    <allowcapturegroups>N</allowcapturegroups>
+    <replacefields>N</replacefields>
+    <canoneq>N</canoneq>
+    <caseinsensitive>N</caseinsensitive>
+    <comment>N</comment>
+    <dotall>N</dotall>
+    <multiline>N</multiline>
+    <unicode>N</unicode>
+    <unix>N</unix>
+    <fields>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>320</xloc>
+      <yloc>1040</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>RegexEval</type>
+    <name>Format M25 max</name>
+    <script>[0-9]+</script>
+    <matcher>Salaire_Max</matcher>
+    <resultfieldname>fmax</resultfieldname>
+    <usevar>N</usevar>
+    <allowcapturegroups>N</allowcapturegroups>
+    <replacefields>N</replacefields>
+    <canoneq>N</canoneq>
+    <caseinsensitive>N</caseinsensitive>
+    <comment>N</comment>
+    <dotall>N</dotall>
+    <multiline>N</multiline>
+    <unicode>N</unicode>
+    <unix>N</unix>
+    <fields>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>560</xloc>
+      <yloc>1040</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Tester M25</name>
+    <formulas>
+      <formula>
+        <field_name>ok</field_name>
+        <formula>IF(AND([fmin],[fmax]),1,0)</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>tot</field_name>
+        <formula>IF(AND(ISBLANK([Salaire_Min]),ISBLANK([Salaire_Max])),0,1)</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>800</xloc>
+      <yloc>1040</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>MemoryGroupBy</type>
+    <name>Compter M25</name>
+    <group />
+    <fields>
+      <field>
+        <aggregate>s_ok</aggregate>
+        <subject>ok</subject>
+        <type>SUM</type>
+        <valuefield />
+      </field>
+      <field>
+        <aggregate>s_tot</aggregate>
+        <subject>tot</subject>
+        <type>SUM</type>
+        <valuefield />
+      </field>
+    </fields>
+    <give_back_row>Y</give_back_row>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1040</xloc>
+      <yloc>1040</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Score M25</name>
+    <formulas>
+      <formula>
+        <field_name>ID</field_name>
+        <formula>"M25"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Facteur</field_name>
+        <formula>"Conformité"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Source</field_name>
+        <formula>"S3 CSP"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Objet</field_name>
+        <formula>"CSP.Salaire_Min, Salaire_Max"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Regle</field_name>
+        <formula>"uniquement des chiffres"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Nb_OK</field_name>
+        <formula>IF(ISBLANK([s_ok]),0,[s_ok])</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Nb_Total</field_name>
+        <formula>IF(ISBLANK([s_tot]),0,[s_tot])</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Score</field_name>
+        <formula>IF(OR(ISBLANK([s_tot]),[s_tot]=0),1,IF(ISBLANK([s_ok]),0,[s_ok])/[s_tot])</formula>
+        <value_type>1</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>Detail</field_name>
+        <formula>""</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1280</xloc>
+      <yloc>1040</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>SelectValues</type>
+    <name>Ligne M25</name>
+    <fields>
+      <field>
+        <name>ID</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Facteur</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Source</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Objet</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Regle</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Nb_OK</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Nb_Total</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Score</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>Detail</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <select_unspecified>N</select_unspecified>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1520</xloc>
+      <yloc>1040</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>GetVariable</type>
+    <name>Ajouter la phase</name>
+    <fields>
+      <field>
+        <name>Phase</name>
+        <variable>${PHASE}</variable>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1760</xloc>
+      <yloc>560</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>TextFileOutput</type>
+    <name>Ecrire audit phase</name>
+    <compression>None</compression>
+    <create_parent_folder>Y</create_parent_folder>
+    <separator>;</separator>
+    <enclosure>"</enclosure>
+    <enclosure_forced>N</enclosure_forced>
+    <enclosure_fix_disabled>N</enclosure_fix_disabled>
+    <header>Y</header>
+    <footer>N</footer>
+    <format>UNIX</format>
+    <encoding>UTF-8</encoding>
+    <endedLine />
+    <fileNameInField>N</fileNameInField>
+    <fileNameField />
+    <schema_definition />
+    <ignore_fields>N</ignore_fields>
+    <file>
+      <name>${PROJECT_HOME}/data/audit/${PHASE}/audit_conformite</name>
+      <do_not_open_new_file_init>N</do_not_open_new_file_init>
+      <extension>csv</extension>
+      <append>N</append>
+      <split>N</split>
+      <haspartno>N</haspartno>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <SpecifyFormat>N</SpecifyFormat>
+      <date_time_format />
+      <add_to_result_filenames>Y</add_to_result_filenames>
+      <pad>N</pad>
+      <fast_dump>N</fast_dump>
+      <splitevery />
+    </file>
+    <fields>
+      <field>
+        <name>ID</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Facteur</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Source</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Objet</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Regle</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Nb_OK</name>
+        <type>Integer</type>
+        <format>0</format>
+        <length>-1</length>
+        <precision>-1</precision>
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Nb_Total</name>
+        <type>Integer</type>
+        <format>0</format>
+        <length>-1</length>
+        <precision>-1</precision>
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Score</name>
+        <type>Number</type>
+        <format>0.000</format>
+        <length>-1</length>
+        <precision>-1</precision>
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Detail</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Phase</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>ID_Lancement</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>ID_Execution</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Date_Heure</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Pipeline</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Version_Donnees</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>2000</xloc>
+      <yloc>560</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>TextFileOutput</type>
+    <name>Ajouter historique</name>
+    <compression>None</compression>
+    <create_parent_folder>Y</create_parent_folder>
+    <separator>;</separator>
+    <enclosure>"</enclosure>
+    <enclosure_forced>N</enclosure_forced>
+    <enclosure_fix_disabled>N</enclosure_fix_disabled>
+    <header>Y</header>
+    <footer>N</footer>
+    <format>UNIX</format>
+    <encoding>UTF-8</encoding>
+    <endedLine />
+    <fileNameInField>N</fileNameInField>
+    <fileNameField />
+    <schema_definition />
+    <ignore_fields>N</ignore_fields>
+    <file>
+      <name>${PROJECT_HOME}/data/audit/historique</name>
+      <do_not_open_new_file_init>N</do_not_open_new_file_init>
+      <extension>csv</extension>
+      <append>Y</append>
+      <split>N</split>
+      <haspartno>N</haspartno>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <SpecifyFormat>N</SpecifyFormat>
+      <date_time_format />
+      <add_to_result_filenames>Y</add_to_result_filenames>
+      <pad>N</pad>
+      <fast_dump>N</fast_dump>
+      <splitevery />
+    </file>
+    <fields>
+      <field>
+        <name>ID</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Facteur</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Source</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Objet</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Regle</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Nb_OK</name>
+        <type>Integer</type>
+        <format>0</format>
+        <length>-1</length>
+        <precision>-1</precision>
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Nb_Total</name>
+        <type>Integer</type>
+        <format>0</format>
+        <length>-1</length>
+        <precision>-1</precision>
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Score</name>
+        <type>Number</type>
+        <format>0.000</format>
+        <length>-1</length>
+        <precision>-1</precision>
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Detail</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Phase</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>ID_Lancement</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>ID_Execution</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Date_Heure</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Pipeline</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Version_Donnees</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>2000</xloc>
+      <yloc>656</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <order>
+    <hop>
+      <from>Lire Consommation Paris</from>
+      <to>Format M15</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Format M15</from>
+      <to>Tester M15</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Tester M15</from>
+      <to>Compter M15</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Compter M15</from>
+      <to>Score M15</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Score M15</from>
+      <to>Ligne M15</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Lire Consommation Evry</from>
+      <to>Format M16</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Format M16</from>
+      <to>Tester M16</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Tester M16</from>
+      <to>Compter M16</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Compter M16</from>
+      <to>Score M16</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Score M16</from>
+      <to>Ligne M16</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Lire Population Paris</from>
+      <to>Format M17</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Format M17</from>
+      <to>Tester M17</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Tester M17</from>
+      <to>Compter M17</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Compter M17</from>
+      <to>Score M17</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Score M17</from>
+      <to>Ligne M17</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Lire Population Evry</from>
+      <to>Format M18</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Format M18</from>
+      <to>Tester M18</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Tester M18</from>
+      <to>Compter M18</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Compter M18</from>
+      <to>Score M18</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Score M18</from>
+      <to>Ligne M18</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Lire Population Paris</from>
+      <to>Format M19</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Format M19</from>
+      <to>Tester M19</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Tester M19</from>
+      <to>Compter M19</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Compter M19</from>
+      <to>Score M19</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Score M19</from>
+      <to>Ligne M19</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Lire Population Evry</from>
+      <to>Format M20</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Format M20</from>
+      <to>Tester M20</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Tester M20</from>
+      <to>Compter M20</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Compter M20</from>
+      <to>Score M20</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Score M20</from>
+      <to>Ligne M20</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Lire IRIS</from>
+      <to>Format M21</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Format M21</from>
+      <to>Tester M21</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Tester M21</from>
+      <to>Compter M21</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Compter M21</from>
+      <to>Score M21</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Score M21</from>
+      <to>Ligne M21</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Lire IRIS</from>
+      <to>Type de voie M22</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Type de voie M22</from>
+      <to>Tester M22</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Tester M22</from>
+      <to>Compter M22</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Compter M22</from>
+      <to>Score M22</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Score M22</from>
+      <to>Ligne M22</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Lire Consommation Paris</from>
+      <to>Type de voie M23</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Type de voie M23</from>
+      <to>Tester M23</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Tester M23</from>
+      <to>Compter M23</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Compter M23</from>
+      <to>Score M23</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Score M23</from>
+      <to>Ligne M23</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Lire Consommation Evry</from>
+      <to>Type de voie M24</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Type de voie M24</from>
+      <to>Tester M24</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Tester M24</from>
+      <to>Compter M24</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Compter M24</from>
+      <to>Score M24</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Score M24</from>
+      <to>Ligne M24</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Lire CSP</from>
+      <to>Format M25 min</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Format M25 min</from>
+      <to>Format M25 max</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Format M25 max</from>
+      <to>Tester M25</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Tester M25</from>
+      <to>Compter M25</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Compter M25</from>
+      <to>Score M25</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Score M25</from>
+      <to>Ligne M25</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Ligne M15</from>
+      <to>Ajouter la phase</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Ligne M16</from>
+      <to>Ajouter la phase</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Ligne M17</from>
+      <to>Ajouter la phase</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Ligne M18</from>
+      <to>Ajouter la phase</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Ligne M19</from>
+      <to>Ajouter la phase</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Ligne M20</from>
+      <to>Ajouter la phase</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Ligne M21</from>
+      <to>Ajouter la phase</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Ligne M22</from>
+      <to>Ajouter la phase</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Ligne M23</from>
+      <to>Ajouter la phase</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Ligne M24</from>
+      <to>Ajouter la phase</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Ligne M25</from>
+      <to>Ajouter la phase</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Identifier execution</from>
+      <to>Ecrire audit phase</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Identifier execution</from>
+      <to>Ajouter historique</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Ajouter la phase</from>
+      <to>Identifier execution</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <transform_error_handling />
+  <attributes />
+  <transform>
+    <name>Identifier execution</name>
+    <type>ScriptValueMod</type>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <optimizationLevel>9</optimizationLevel>
+    <jsScripts>
+      <jsScript>
+        <jsScript_type>1</jsScript_type>
+        <jsScript_name>Initialiser execution</jsScript_name>
+        <jsScript_script>var qdExecution = String(java.util.UUID.randomUUID().toString());
+var qdBatch = getVariable("QD_RUN_ID", "");
+if (qdBatch == null || String(qdBatch) == "" || String(qdBatch).indexOf("${") == 0) qdBatch = qdExecution;
+var qdDate = String(java.time.Instant.now().toString());
+var qdVersion = String(getVariable("DOSSIER", "sources"));</jsScript_script>
+      </jsScript>
+      <jsScript>
+        <jsScript_type>0</jsScript_type>
+        <jsScript_name>Ajouter identifiant et date</jsScript_name>
+        <jsScript_script>var ID_Lancement = String(qdBatch);
+var ID_Execution = String(qdExecution);
+var Date_Heure = String(qdDate);
+var Pipeline = "Evaluation_Conformite";
+var Version_Donnees = String(qdVersion);</jsScript_script>
+      </jsScript>
+    </jsScripts>
+    <fields>
+      <field>
+        <name>ID_Lancement</name>
+        <rename>ID_Lancement</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>ID_Execution</name>
+        <rename>ID_Execution</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>Date_Heure</name>
+        <rename>Date_Heure</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>Pipeline</name>
+        <rename>Pipeline</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>Version_Donnees</name>
+        <rename>Version_Donnees</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+    </fields>
+    <GUI>
+      <xloc>1480</xloc>
+      <yloc>360</yloc>
+    </GUI>
+  </transform>
+</pipeline>

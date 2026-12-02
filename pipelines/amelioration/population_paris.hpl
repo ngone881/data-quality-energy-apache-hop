@@ -1,0 +1,1915 @@
+<?xml version='1.0' encoding='utf-8'?>
+<pipeline>
+  <info>
+    <capture_transform_performance>N</capture_transform_performance>
+    <transform_performance_capturing_delay>1000</transform_performance_capturing_delay>
+    <transform_performance_capturing_size_limit>100</transform_performance_capturing_size_limit>
+    <pipeline_type>Normal</pipeline_type>
+    <pipeline_status>0</pipeline_status>
+    <parameters>
+      <parameter>
+        <name>OUTPUT_DIR</name>
+        <default_value>${PROJECT_HOME}/data/ameliore</default_value>
+      </parameter>
+      <parameter>
+        <name>SOURCE_ODS</name>
+        <default_value>${PROJECT_HOME}/data/sources/Données.ods</default_value>
+      </parameter>
+      <parameter>
+        <name>PARIS_UNIT_FACTOR</name>
+        <default_value>0.001</default_value>
+      </parameter>
+    </parameters>
+    <name>ameliorer_population_paris</name>
+    <name_sync_with_filename>N</name_sync_with_filename>
+    <created_user>-</created_user>
+    <modified_user>-</modified_user>
+    <created_date>2026/11/29 05:11:08.189</created_date>
+    <modified_date>2026/11/29 05:11:08.189</modified_date>
+  </info>
+  <transform>
+    <type>ExcelInput</type>
+    <name>Lire Population_Paris</name>
+    <file>
+      <name>${SOURCE_ODS}</name>
+      <file_required>Y</file_required>
+      <include_subfolders>N</include_subfolders>
+    </file>
+    <sheets>
+      <sheet>
+        <name>Population_Paris</name>
+        <startrow>0</startrow>
+        <startcol>0</startcol>
+        <is_regex>N</is_regex>
+      </sheet>
+    </sheets>
+    <sheetfield>table</sheetfield>
+    <header>Y</header>
+    <ignore_fields>N</ignore_fields>
+    <stoponempty>N</stoponempty>
+    <noempty>Y</noempty>
+    <sheetrownumfield>ligne</sheetrownumfield>
+    <limit>0</limit>
+    <fields>
+      <field>
+        <name>ID_Personne</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>Nom</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>Prénom</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>Adresse</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>CSP</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+    </fields>
+    <strict_types>N</strict_types>
+    <error_ignored>N</error_ignored>
+    <error_line_skipped>N</error_line_skipped>
+    <accept_filenames>N</accept_filenames>
+    <add_to_result_filenames>N</add_to_result_filenames>
+    <spreadsheet_type>ODS</spreadsheet_type>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>110</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Garder valeurs originales</name>
+    <formulas>
+      <formula>
+        <field_name>original_ID_Personne</field_name>
+        <formula>IF(ISBLANK([ID_Personne]),"",[ID_Personne])</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>original_Nom</field_name>
+        <formula>IF(ISBLANK([Nom]),"",[Nom])</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>original_Prénom</field_name>
+        <formula>IF(ISBLANK([Prénom]),"",[Prénom])</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>original_Adresse</field_name>
+        <formula>IF(ISBLANK([Adresse]),"",[Adresse])</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>original_CSP</field_name>
+        <formula>IF(ISBLANK([CSP]),"",[CSP])</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>400</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>StringOperations</type>
+    <name>Homogeneite - espaces exterieurs</name>
+    <fields>
+      <field>
+        <in_stream_name>ID_Personne</in_stream_name>
+        <out_stream_name />
+        <trim_type>both</trim_type>
+        <lower_upper>none</lower_upper>
+        <init_cap>no</init_cap>
+        <mask_xml>none</mask_xml>
+        <digits>none</digits>
+        <remove_special_characters>none</remove_special_characters>
+        <padding_type>none</padding_type>
+      </field>
+      <field>
+        <in_stream_name>Nom</in_stream_name>
+        <out_stream_name />
+        <trim_type>both</trim_type>
+        <lower_upper>none</lower_upper>
+        <init_cap>no</init_cap>
+        <mask_xml>none</mask_xml>
+        <digits>none</digits>
+        <remove_special_characters>none</remove_special_characters>
+        <padding_type>none</padding_type>
+      </field>
+      <field>
+        <in_stream_name>Prénom</in_stream_name>
+        <out_stream_name />
+        <trim_type>both</trim_type>
+        <lower_upper>none</lower_upper>
+        <init_cap>no</init_cap>
+        <mask_xml>none</mask_xml>
+        <digits>none</digits>
+        <remove_special_characters>none</remove_special_characters>
+        <padding_type>none</padding_type>
+      </field>
+      <field>
+        <in_stream_name>Adresse</in_stream_name>
+        <out_stream_name />
+        <trim_type>both</trim_type>
+        <lower_upper>none</lower_upper>
+        <init_cap>no</init_cap>
+        <mask_xml>none</mask_xml>
+        <digits>none</digits>
+        <remove_special_characters>none</remove_special_characters>
+        <padding_type>none</padding_type>
+      </field>
+      <field>
+        <in_stream_name>CSP</in_stream_name>
+        <out_stream_name />
+        <trim_type>both</trim_type>
+        <lower_upper>none</lower_upper>
+        <init_cap>no</init_cap>
+        <mask_xml>none</mask_xml>
+        <digits>none</digits>
+        <remove_special_characters>none</remove_special_characters>
+        <padding_type>none</padding_type>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>690</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>ReplaceString</type>
+    <name>Homogeneite - espaces multiples</name>
+    <fields>
+      <field>
+        <in_stream_name>ID_Personne</in_stream_name>
+        <out_stream_name />
+        <use_regex>Y</use_regex>
+        <replace_string>\s+</replace_string>
+        <replace_by_string> </replace_by_string>
+        <set_empty_string>N</set_empty_string>
+        <whole_word>N</whole_word>
+        <case_sensitive>Y</case_sensitive>
+        <is_unicode>Y</is_unicode>
+      </field>
+      <field>
+        <in_stream_name>Nom</in_stream_name>
+        <out_stream_name />
+        <use_regex>Y</use_regex>
+        <replace_string>\s+</replace_string>
+        <replace_by_string> </replace_by_string>
+        <set_empty_string>N</set_empty_string>
+        <whole_word>N</whole_word>
+        <case_sensitive>Y</case_sensitive>
+        <is_unicode>Y</is_unicode>
+      </field>
+      <field>
+        <in_stream_name>Prénom</in_stream_name>
+        <out_stream_name />
+        <use_regex>Y</use_regex>
+        <replace_string>\s+</replace_string>
+        <replace_by_string> </replace_by_string>
+        <set_empty_string>N</set_empty_string>
+        <whole_word>N</whole_word>
+        <case_sensitive>Y</case_sensitive>
+        <is_unicode>Y</is_unicode>
+      </field>
+      <field>
+        <in_stream_name>Adresse</in_stream_name>
+        <out_stream_name />
+        <use_regex>Y</use_regex>
+        <replace_string>\s+</replace_string>
+        <replace_by_string> </replace_by_string>
+        <set_empty_string>N</set_empty_string>
+        <whole_word>N</whole_word>
+        <case_sensitive>Y</case_sensitive>
+        <is_unicode>Y</is_unicode>
+      </field>
+      <field>
+        <in_stream_name>CSP</in_stream_name>
+        <out_stream_name />
+        <use_regex>Y</use_regex>
+        <replace_string>\s+</replace_string>
+        <replace_by_string> </replace_by_string>
+        <set_empty_string>N</set_empty_string>
+        <whole_word>N</whole_word>
+        <case_sensitive>Y</case_sensitive>
+        <is_unicode>Y</is_unicode>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>980</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>ReplaceString</type>
+    <name>Conformite - identifiants sans suffixe decimal</name>
+    <fields>
+      <field>
+        <in_stream_name>ID_Personne</in_stream_name>
+        <out_stream_name />
+        <use_regex>Y</use_regex>
+        <replace_string>^([0-9]+)\.0+$</replace_string>
+        <replace_by_string>$1</replace_by_string>
+        <set_empty_string>N</set_empty_string>
+        <whole_word>N</whole_word>
+        <case_sensitive>Y</case_sensitive>
+        <is_unicode>Y</is_unicode>
+      </field>
+      <field>
+        <in_stream_name>CSP</in_stream_name>
+        <out_stream_name />
+        <use_regex>Y</use_regex>
+        <replace_string>^([0-9]+)\.0+$</replace_string>
+        <replace_by_string>$1</replace_by_string>
+        <set_empty_string>N</set_empty_string>
+        <whole_word>N</whole_word>
+        <case_sensitive>Y</case_sensitive>
+        <is_unicode>Y</is_unicode>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1270</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>RegexEval</type>
+    <name>Homogeneite - extraire ville numero voie</name>
+    <script>^([^,]+),(?:\s*[0-9]{5}\s*,)?\s*([0-9]+(?:bis|ter|quater|[a-z])?)\s+(.+?)\s*$</script>
+    <matcher>Adresse</matcher>
+    <resultfieldname>adresse_reconnue</resultfieldname>
+    <usevar>N</usevar>
+    <allowcapturegroups>Y</allowcapturegroups>
+    <replacefields>N</replacefields>
+    <canoneq>N</canoneq>
+    <caseinsensitive>Y</caseinsensitive>
+    <comment>N</comment>
+    <dotall>N</dotall>
+    <multiline>N</multiline>
+    <unicode>Y</unicode>
+    <unix>N</unix>
+    <fields>
+      <field>
+        <name>ville</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trimtype>both</trimtype>
+      </field>
+      <field>
+        <name>numero</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trimtype>both</trimtype>
+      </field>
+      <field>
+        <name>voie</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trimtype>both</trimtype>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1560</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Homogeneite - voie majuscule sans accents</name>
+    <formulas>
+      <formula>
+        <field_name>voie</field_name>
+        <formula>SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(UPPER([voie]),"É","E"),"È","E"),"Ê","E"),"Ë","E"),"À","A"),"Â","A"),"Î","I"),"Ï","I"),"Ô","O"),"Ù","U"),"Û","U"),"Ç","C")</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field>voie</replace_field>
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1850</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>ReplaceString</type>
+    <name>Homogeneite - retirer type initial de voie</name>
+    <fields>
+      <field>
+        <in_stream_name>voie</in_stream_name>
+        <out_stream_name />
+        <use_regex>Y</use_regex>
+        <replace_string>^(RUE|BOULEVARD|PLACE|SQUARE|ALLEE|AVENUE|IMPASSE|CHEMIN)\s+</replace_string>
+        <replace_by_string />
+        <set_empty_string>Y</set_empty_string>
+        <whole_word>N</whole_word>
+        <case_sensitive>Y</case_sensitive>
+        <is_unicode>Y</is_unicode>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>2140</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Homogeneite - assembler adresse normalisee</name>
+    <formulas>
+      <formula>
+        <field_name>Adresse</field_name>
+        <formula>IF(OR(ISBLANK([Adresse]),[Adresse]=""),"",IF([adresse_reconnue],[ville]&amp;", "&amp;LOWER([numero])&amp;" "&amp;[voie],[Adresse]))</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field>Adresse</replace_field>
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>2430</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Conformite - libelles CSP vers codes S3</name>
+    <formulas>
+      <formula>
+        <field_name>CSP</field_name>
+        <formula>IF(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(UPPER([CSP]),"É","E"),"È","E"),"Ê","E"),"Ë","E"),"À","A"),"Â","A"),"Î","I"),"Ï","I"),"Ô","O"),"Ù","U"),"Û","U"),"Ç","C")="AGRICULTEUR","1",IF(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(UPPER([CSP]),"É","E"),"È","E"),"Ê","E"),"Ë","E"),"À","A"),"Â","A"),"Î","I"),"Ï","I"),"Ô","O"),"Ù","U"),"Û","U"),"Ç","C")="COMMERCANT / ARTISAN","2",IF(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(UPPER([CSP]),"É","E"),"È","E"),"Ê","E"),"Ë","E"),"À","A"),"Â","A"),"Î","I"),"Ï","I"),"Ô","O"),"Ù","U"),"Û","U"),"Ç","C")="CADRE","3",IF(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(UPPER([CSP]),"É","E"),"È","E"),"Ê","E"),"Ë","E"),"À","A"),"Â","A"),"Î","I"),"Ï","I"),"Ô","O"),"Ù","U"),"Û","U"),"Ç","C")="CADRES ET PROFESSIONS INTELLECTUELLES SUPERIEURES","3",IF(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(UPPER([CSP]),"É","E"),"È","E"),"Ê","E"),"Ë","E"),"À","A"),"Â","A"),"Î","I"),"Ï","I"),"Ô","O"),"Ù","U"),"Û","U"),"Ç","C")="PROFESSIONS INTERMEDIAIRES","4",IF(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(UPPER([CSP]),"É","E"),"È","E"),"Ê","E"),"Ë","E"),"À","A"),"Â","A"),"Î","I"),"Ï","I"),"Ô","O"),"Ù","U"),"Û","U"),"Ç","C")="EMPLOYE","5",IF(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(UPPER([CSP]),"É","E"),"È","E"),"Ê","E"),"Ë","E"),"À","A"),"Â","A"),"Î","I"),"Ï","I"),"Ô","O"),"Ù","U"),"Û","U"),"Ç","C")="OUVRIER","6",[CSP])))))))</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field>CSP</replace_field>
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>2720</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>FilterRows</type>
+    <name>Completude - adresse absente ?</name>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <operator>-</operator>
+        <function>=</function>
+        <conditions>
+          <condition>
+            <negated>N</negated>
+            <operator>-</operator>
+            <leftvalue>Adresse</leftvalue>
+            <function>IS NULL</function>
+            <conditions />
+          </condition>
+          <condition>
+            <negated>N</negated>
+            <operator>OR</operator>
+            <leftvalue>Adresse</leftvalue>
+            <function>=</function>
+            <value>
+              <name>constant</name>
+              <type>String</type>
+              <text />
+              <length>-1</length>
+              <precision>-1</precision>
+              <isnull>N</isnull>
+            </value>
+            <conditions />
+          </condition>
+        </conditions>
+      </condition>
+    </compare>
+    <send_true_to>Oui - a verifier</send_true_to>
+    <send_false_to>Non - sans ce probleme</send_false_to>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3010</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Dummy</type>
+    <name>Oui - a verifier</name>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3300</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Dummy</type>
+    <name>Non - sans ce probleme</name>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3300</xloc>
+      <yloc>581</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>TextFileOutput</type>
+    <name>Ecrire population_paris_adresses_vides.csv</name>
+    <compression>None</compression>
+    <create_parent_folder>Y</create_parent_folder>
+    <separator>;</separator>
+    <enclosure>"</enclosure>
+    <enclosure_forced>Y</enclosure_forced>
+    <enclosure_fix_disabled>N</enclosure_fix_disabled>
+    <header>Y</header>
+    <footer>N</footer>
+    <format>UNIX</format>
+    <encoding>UTF-8</encoding>
+    <fileNameInField>N</fileNameInField>
+    <ignore_fields>N</ignore_fields>
+    <file>
+      <name>${OUTPUT_DIR}/journaux/population_paris_adresses_vides.csv</name>
+      <do_not_open_new_file_init>N</do_not_open_new_file_init>
+      <extension />
+      <append>N</append>
+      <split>N</split>
+      <haspartno>N</haspartno>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <SpecifyFormat>N</SpecifyFormat>
+      <add_to_result_filenames>Y</add_to_result_filenames>
+      <pad>N</pad>
+      <fast_dump>N</fast_dump>
+    </file>
+    <fields>
+      <field>
+        <name>ID_Personne</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Nom</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Prénom</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Adresse</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>CSP</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3590</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>FilterRows</type>
+    <name>Conformite - CSP hors referentiel ?</name>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <operator>-</operator>
+        <function>=</function>
+        <conditions>
+          <condition>
+            <negated>N</negated>
+            <operator>-</operator>
+            <leftvalue>CSP</leftvalue>
+            <function>&lt;&gt;</function>
+            <value>
+              <name>constant</name>
+              <type>String</type>
+              <text>1</text>
+              <length>-1</length>
+              <precision>-1</precision>
+              <isnull>N</isnull>
+            </value>
+            <conditions />
+          </condition>
+          <condition>
+            <negated>N</negated>
+            <operator>AND</operator>
+            <leftvalue>CSP</leftvalue>
+            <function>&lt;&gt;</function>
+            <value>
+              <name>constant</name>
+              <type>String</type>
+              <text>2</text>
+              <length>-1</length>
+              <precision>-1</precision>
+              <isnull>N</isnull>
+            </value>
+            <conditions />
+          </condition>
+          <condition>
+            <negated>N</negated>
+            <operator>AND</operator>
+            <leftvalue>CSP</leftvalue>
+            <function>&lt;&gt;</function>
+            <value>
+              <name>constant</name>
+              <type>String</type>
+              <text>3</text>
+              <length>-1</length>
+              <precision>-1</precision>
+              <isnull>N</isnull>
+            </value>
+            <conditions />
+          </condition>
+          <condition>
+            <negated>N</negated>
+            <operator>AND</operator>
+            <leftvalue>CSP</leftvalue>
+            <function>&lt;&gt;</function>
+            <value>
+              <name>constant</name>
+              <type>String</type>
+              <text>4</text>
+              <length>-1</length>
+              <precision>-1</precision>
+              <isnull>N</isnull>
+            </value>
+            <conditions />
+          </condition>
+          <condition>
+            <negated>N</negated>
+            <operator>AND</operator>
+            <leftvalue>CSP</leftvalue>
+            <function>&lt;&gt;</function>
+            <value>
+              <name>constant</name>
+              <type>String</type>
+              <text>5</text>
+              <length>-1</length>
+              <precision>-1</precision>
+              <isnull>N</isnull>
+            </value>
+            <conditions />
+          </condition>
+          <condition>
+            <negated>N</negated>
+            <operator>AND</operator>
+            <leftvalue>CSP</leftvalue>
+            <function>&lt;&gt;</function>
+            <value>
+              <name>constant</name>
+              <type>String</type>
+              <text>6</text>
+              <length>-1</length>
+              <precision>-1</precision>
+              <isnull>N</isnull>
+            </value>
+            <conditions />
+          </condition>
+        </conditions>
+      </condition>
+    </compare>
+    <send_true_to>Oui - a verifier (B)</send_true_to>
+    <send_false_to>Non - sans ce probleme (B)</send_false_to>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3010</xloc>
+      <yloc>581</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Dummy</type>
+    <name>Oui - a verifier (B)</name>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3300</xloc>
+      <yloc>771</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Dummy</type>
+    <name>Non - sans ce probleme (B)</name>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3300</xloc>
+      <yloc>961</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>TextFileOutput</type>
+    <name>Ecrire population_paris_csp_inconnues.csv</name>
+    <compression>None</compression>
+    <create_parent_folder>Y</create_parent_folder>
+    <separator>;</separator>
+    <enclosure>"</enclosure>
+    <enclosure_forced>Y</enclosure_forced>
+    <enclosure_fix_disabled>N</enclosure_fix_disabled>
+    <header>Y</header>
+    <footer>N</footer>
+    <format>UNIX</format>
+    <encoding>UTF-8</encoding>
+    <fileNameInField>N</fileNameInField>
+    <ignore_fields>N</ignore_fields>
+    <file>
+      <name>${OUTPUT_DIR}/journaux/population_paris_csp_inconnues.csv</name>
+      <do_not_open_new_file_init>N</do_not_open_new_file_init>
+      <extension />
+      <append>N</append>
+      <split>N</split>
+      <haspartno>N</haspartno>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <SpecifyFormat>N</SpecifyFormat>
+      <add_to_result_filenames>Y</add_to_result_filenames>
+      <pad>N</pad>
+      <fast_dump>N</fast_dump>
+    </file>
+    <fields>
+      <field>
+        <name>ID_Personne</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Nom</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Prénom</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Adresse</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>CSP</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3590</xloc>
+      <yloc>581</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Unicite - Nom Prenom adresse avec ville</name>
+    <formulas>
+      <formula>
+        <field_name>cle_personne</field_name>
+        <formula>IF(OR(ISBLANK([Adresse]),[Adresse]=""),"INCOMPLET|"&amp;[ID_Personne],SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(UPPER([Nom]),"É","E"),"È","E"),"Ê","E"),"Ë","E"),"À","A"),"Â","A"),"Î","I"),"Ï","I"),"Ô","O"),"Ù","U"),"Û","U"),"Ç","C")&amp;"|"&amp;SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(UPPER([Prénom]),"É","E"),"È","E"),"Ê","E"),"Ë","E"),"À","A"),"Â","A"),"Î","I"),"Ï","I"),"Ô","O"),"Ù","U"),"Û","U"),"Ç","C")&amp;"|"&amp;SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(UPPER([Adresse]),"É","E"),"È","E"),"Ê","E"),"Ë","E"),"À","A"),"Â","A"),"Î","I"),"Ï","I"),"Ô","O"),"Ù","U"),"Û","U"),"Ç","C"))</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3010</xloc>
+      <yloc>771</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>SortRows</type>
+    <name>Unicite - trier personne</name>
+    <fields>
+      <field>
+        <name>cle_personne</name>
+        <ascending>Y</ascending>
+        <case_sensitive>Y</case_sensitive>
+        <collator_enabled>N</collator_enabled>
+        <collator_strength>0</collator_strength>
+        <presorted>N</presorted>
+      </field>
+    </fields>
+    <directory>${java.io.tmpdir}</directory>
+    <sort_prefix>out</sort_prefix>
+    <sort_size>5000</sort_size>
+    <unique_rows>N</unique_rows>
+    <compress>N</compress>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3300</xloc>
+      <yloc>1151</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Unique</type>
+    <name>Unicite - conserver une ligne par personne</name>
+    <count_rows>Y</count_rows>
+    <count_field>occurrences</count_field>
+    <fields>
+      <field>
+        <name>cle_personne</name>
+        <case_insensitive>N</case_insensitive>
+      </field>
+    </fields>
+    <reject_duplicate_row>N</reject_duplicate_row>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3590</xloc>
+      <yloc>771</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>FilterRows</type>
+    <name>Unicite - doublon supprime ?</name>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <operator>-</operator>
+        <leftvalue>occurrences</leftvalue>
+        <function>&gt;</function>
+        <value>
+          <name>constant</name>
+          <type>Integer</type>
+          <text>1</text>
+          <length>-1</length>
+          <precision>-1</precision>
+          <isnull>N</isnull>
+        </value>
+        <conditions />
+      </condition>
+    </compare>
+    <send_true_to>Oui - a verifier (C)</send_true_to>
+    <send_false_to>Non - sans ce probleme (C)</send_false_to>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3880</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Dummy</type>
+    <name>Oui - a verifier (C)</name>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>4170</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Dummy</type>
+    <name>Non - sans ce probleme (C)</name>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>4170</xloc>
+      <yloc>581</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>TextFileOutput</type>
+    <name>Ecrire population_paris_doublons.csv</name>
+    <compression>None</compression>
+    <create_parent_folder>Y</create_parent_folder>
+    <separator>;</separator>
+    <enclosure>"</enclosure>
+    <enclosure_forced>Y</enclosure_forced>
+    <enclosure_fix_disabled>N</enclosure_fix_disabled>
+    <header>Y</header>
+    <footer>N</footer>
+    <format>UNIX</format>
+    <encoding>UTF-8</encoding>
+    <fileNameInField>N</fileNameInField>
+    <ignore_fields>N</ignore_fields>
+    <file>
+      <name>${OUTPUT_DIR}/journaux/population_paris_doublons.csv</name>
+      <do_not_open_new_file_init>N</do_not_open_new_file_init>
+      <extension />
+      <append>N</append>
+      <split>N</split>
+      <haspartno>N</haspartno>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <SpecifyFormat>N</SpecifyFormat>
+      <add_to_result_filenames>Y</add_to_result_filenames>
+      <pad>N</pad>
+      <fast_dump>N</fast_dump>
+    </file>
+    <fields>
+      <field>
+        <name>ID_Personne</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Nom</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Prénom</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Adresse</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>CSP</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>occurrences</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>4460</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Journal - comparer avant et apres</name>
+    <formulas>
+      <formula>
+        <field_name>table_source</field_name>
+        <formula>"Population_Paris"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>identifiant</field_name>
+        <formula>[ID_Personne]</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>final_ID_Personne</field_name>
+        <formula>IF(ISBLANK([ID_Personne]),"",[ID_Personne]&amp;"")</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>final_Nom</field_name>
+        <formula>IF(ISBLANK([Nom]),"",[Nom]&amp;"")</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>final_Prénom</field_name>
+        <formula>IF(ISBLANK([Prénom]),"",[Prénom]&amp;"")</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>final_Adresse</field_name>
+        <formula>IF(ISBLANK([Adresse]),"",[Adresse]&amp;"")</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>final_CSP</field_name>
+        <formula>IF(ISBLANK([CSP]),"",[CSP]&amp;"")</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3880</xloc>
+      <yloc>581</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Normaliser</type>
+    <name>Journal - une correction par colonne</name>
+    <typefield>colonne</typefield>
+    <fields>
+      <field>
+        <name>original_ID_Personne</name>
+        <value>ID_Personne</value>
+        <norm>valeur_originale</norm>
+      </field>
+      <field>
+        <name>final_ID_Personne</name>
+        <value>ID_Personne</value>
+        <norm>valeur_finale</norm>
+      </field>
+      <field>
+        <name>original_Nom</name>
+        <value>Nom</value>
+        <norm>valeur_originale</norm>
+      </field>
+      <field>
+        <name>final_Nom</name>
+        <value>Nom</value>
+        <norm>valeur_finale</norm>
+      </field>
+      <field>
+        <name>original_Prénom</name>
+        <value>Prénom</value>
+        <norm>valeur_originale</norm>
+      </field>
+      <field>
+        <name>final_Prénom</name>
+        <value>Prénom</value>
+        <norm>valeur_finale</norm>
+      </field>
+      <field>
+        <name>original_Adresse</name>
+        <value>Adresse</value>
+        <norm>valeur_originale</norm>
+      </field>
+      <field>
+        <name>final_Adresse</name>
+        <value>Adresse</value>
+        <norm>valeur_finale</norm>
+      </field>
+      <field>
+        <name>original_CSP</name>
+        <value>CSP</value>
+        <norm>valeur_originale</norm>
+      </field>
+      <field>
+        <name>final_CSP</name>
+        <value>CSP</value>
+        <norm>valeur_finale</norm>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>4170</xloc>
+      <yloc>771</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>FilterRows</type>
+    <name>Journal - valeur modifiee ?</name>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <operator>-</operator>
+        <leftvalue>valeur_originale</leftvalue>
+        <function>&lt;&gt;</function>
+        <rightvalue>valeur_finale</rightvalue>
+        <conditions />
+      </condition>
+    </compare>
+    <send_true_to>Oui - correction</send_true_to>
+    <send_false_to>Non - inchangee</send_false_to>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>4460</xloc>
+      <yloc>581</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Dummy</type>
+    <name>Oui - correction</name>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>4750</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Dummy</type>
+    <name>Non - inchangee</name>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>4750</xloc>
+      <yloc>581</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Journal - facteur regle et statut</name>
+    <formulas>
+      <formula>
+        <field_name>facteur</field_name>
+        <formula>IF(AND([valeur_originale]="",OR([colonne]="NB_KW_Jour",[colonne]="Salair_Moyen")),"Completude",IF(OR([colonne]="Code_Postal",[colonne]="CSP",[colonne]="ID_CSP",[colonne]="ID_Adr",[colonne]="ID_Personne",[colonne]="Salaire_Min",[colonne]="Salaire_Max",[colonne]="Salair_Moyen"),"Conformite","Homogeneite"))</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>regle</field_name>
+        <formula>IF(AND([valeur_originale]="",OR([colonne]="NB_KW_Jour",[colonne]="Salair_Moyen")),"Moyenne calculee sur les observations valides du flux",IF([colonne]="Adresse","Ville numero avec suffixe conserve et voie sans type initial",IF([colonne]="CSP","Codes S3, conserver les libelles inconnus",IF([colonne]="Code_Postal","Code postal texte corrige selon le perimetre","Normaliser format espaces casse ou identifiant"))))</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>statut</field_name>
+        <formula>IF(AND([valeur_originale]="",OR([colonne]="NB_KW_Jour",[colonne]="Salair_Moyen")),"estime","corrige")</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>5040</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>TextFileOutput</type>
+    <name>Ecrire journal corrections</name>
+    <compression>None</compression>
+    <create_parent_folder>Y</create_parent_folder>
+    <separator>;</separator>
+    <enclosure>"</enclosure>
+    <enclosure_forced>Y</enclosure_forced>
+    <enclosure_fix_disabled>N</enclosure_fix_disabled>
+    <header>Y</header>
+    <footer>N</footer>
+    <format>UNIX</format>
+    <encoding>UTF-8</encoding>
+    <fileNameInField>N</fileNameInField>
+    <ignore_fields>N</ignore_fields>
+    <file>
+      <name>${OUTPUT_DIR}/journaux/population_paris_corrections.csv</name>
+      <do_not_open_new_file_init>N</do_not_open_new_file_init>
+      <extension />
+      <append>N</append>
+      <split>N</split>
+      <haspartno>N</haspartno>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <SpecifyFormat>N</SpecifyFormat>
+      <add_to_result_filenames>Y</add_to_result_filenames>
+      <pad>N</pad>
+      <fast_dump>N</fast_dump>
+    </file>
+    <fields>
+      <field>
+        <name>table_source</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>identifiant</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>colonne</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>valeur_originale</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>valeur_finale</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>facteur</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>regle</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>statut</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>5330</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>TextFileOutput</type>
+    <name>Ecrire table amelioree</name>
+    <compression>None</compression>
+    <create_parent_folder>Y</create_parent_folder>
+    <separator>;</separator>
+    <enclosure>"</enclosure>
+    <enclosure_forced>Y</enclosure_forced>
+    <enclosure_fix_disabled>N</enclosure_fix_disabled>
+    <header>Y</header>
+    <footer>N</footer>
+    <format>UNIX</format>
+    <encoding>UTF-8</encoding>
+    <fileNameInField>N</fileNameInField>
+    <ignore_fields>N</ignore_fields>
+    <file>
+      <name>${OUTPUT_DIR}/population_paris.csv</name>
+      <do_not_open_new_file_init>N</do_not_open_new_file_init>
+      <extension />
+      <append>N</append>
+      <split>N</split>
+      <haspartno>N</haspartno>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <SpecifyFormat>N</SpecifyFormat>
+      <add_to_result_filenames>Y</add_to_result_filenames>
+      <pad>N</pad>
+      <fast_dump>N</fast_dump>
+    </file>
+    <fields>
+      <field>
+        <name>ID_Personne</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Nom</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Prenom</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Adresse</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>CSP</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3880</xloc>
+      <yloc>771</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <order>
+    <hop>
+      <from>Lire Population_Paris</from>
+      <to>Garder valeurs originales</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Garder valeurs originales</from>
+      <to>Homogeneite - espaces exterieurs</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Homogeneite - espaces exterieurs</from>
+      <to>Homogeneite - espaces multiples</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Homogeneite - espaces multiples</from>
+      <to>Conformite - identifiants sans suffixe decimal</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Conformite - identifiants sans suffixe decimal</from>
+      <to>Homogeneite - extraire ville numero voie</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Homogeneite - extraire ville numero voie</from>
+      <to>Homogeneite - voie majuscule sans accents</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Homogeneite - voie majuscule sans accents</from>
+      <to>Homogeneite - retirer type initial de voie</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Homogeneite - retirer type initial de voie</from>
+      <to>Homogeneite - assembler adresse normalisee</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Homogeneite - assembler adresse normalisee</from>
+      <to>Conformite - libelles CSP vers codes S3</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Conformite - libelles CSP vers codes S3</from>
+      <to>Completude - adresse absente ?</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Completude - adresse absente ?</from>
+      <to>Oui - a verifier</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Completude - adresse absente ?</from>
+      <to>Non - sans ce probleme</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Oui - a verifier</from>
+      <to>Ecrire population_paris_adresses_vides.csv</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Conformite - libelles CSP vers codes S3</from>
+      <to>Conformite - CSP hors referentiel ?</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Conformite - CSP hors referentiel ?</from>
+      <to>Oui - a verifier (B)</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Conformite - CSP hors referentiel ?</from>
+      <to>Non - sans ce probleme (B)</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Oui - a verifier (B)</from>
+      <to>Ecrire population_paris_csp_inconnues.csv</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Conformite - libelles CSP vers codes S3</from>
+      <to>Unicite - Nom Prenom adresse avec ville</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Unicite - Nom Prenom adresse avec ville</from>
+      <to>Unicite - trier personne</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Unicite - trier personne</from>
+      <to>Unicite - conserver une ligne par personne</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Unicite - conserver une ligne par personne</from>
+      <to>Unicite - doublon supprime ?</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Unicite - doublon supprime ?</from>
+      <to>Oui - a verifier (C)</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Unicite - doublon supprime ?</from>
+      <to>Non - sans ce probleme (C)</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Oui - a verifier (C)</from>
+      <to>Ecrire population_paris_doublons.csv</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Unicite - conserver une ligne par personne</from>
+      <to>Journal - comparer avant et apres</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Journal - comparer avant et apres</from>
+      <to>Journal - une correction par colonne</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Journal - une correction par colonne</from>
+      <to>Journal - valeur modifiee ?</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Journal - valeur modifiee ?</from>
+      <to>Oui - correction</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Journal - valeur modifiee ?</from>
+      <to>Non - inchangee</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Oui - correction</from>
+      <to>Journal - facteur regle et statut</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Journal - facteur regle et statut</from>
+      <to>Ecrire journal corrections</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Unicite - conserver une ligne par personne</from>
+      <to>Sortie - noms de colonnes du projet</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Sortie - noms de colonnes du projet</from>
+      <to>Ecrire table amelioree</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <notepads>
+    <notepad>
+      <note>POPULATION PARIS - ÉTAPES ET RAISONS
+Source : feuille Population_Paris de Données.ods.
+1. Garder les valeurs de départ pour expliquer les changements dans le journal.
+2. Enlever les espaces inutiles. Extraire la ville, le numéro et la voie pour comparer les adresses.
+3. Écrire la voie en majuscules, sans accents et sans rue, avenue, etc. Les clés doivent avoir la même forme.
+4. Convertir les libelles CSP connus : Agriculteur 1, Commerçant/Artisan 2, Cadre 3,
+   Professions intermediaires 4, Employé 5, Ouvrier 6. Ce sont les correspondances du projet avec S3.
+5. Garder Étudiant et Retraitée : aucun code ou salaire ne doit etre invente. Les signaler à part.
+6. Supprimer seulement les répétitions de Nom + Prénom + adresse normalisee avec la ville.
+   Des personnes différentes à la même adresse ne sont pas des doublons. Une adresse vide ne prouve rien.
+7. Écrire la table améliorée et le journal. Les jointures entre tables restent dans le mapping.
+Origine : rapport du projet, correspondances CSP et décisions du groupe. Pas de valeur personnelle estimée.
+Sortie du projet : adapter seulement les noms Prénom -&gt; Prenom ou Salair_Moyen -&gt; Salaire_Moyen.
+Les journaux conservent les noms des colonnes de la source ODS.</note>
+      <markdown>N</markdown>
+      <notetype>GENERAL</notetype>
+      <fontname>Arial</fontname>
+      <fontsize>12</fontsize>
+      <fontbold>N</fontbold>
+      <fontitalic>N</fontitalic>
+      <fontcolorred>25</fontcolorred>
+      <fontcolorgreen>25</fontcolorgreen>
+      <fontcolorblue>25</fontcolorblue>
+      <backgroundcolorred>255</backgroundcolorred>
+      <backgroundcolorgreen>255</backgroundcolorgreen>
+      <backgroundcolorblue>255</backgroundcolorblue>
+      <bordercolorred>190</bordercolorred>
+      <bordercolorgreen>190</bordercolorgreen>
+      <bordercolorblue>190</bordercolorblue>
+      <xloc>35</xloc>
+      <yloc>25</yloc>
+      <width>1180</width>
+      <height>296</height>
+    </notepad>
+  </notepads>
+  <attributes />
+  <transform_error_handling />
+  <transform>
+    <name>Sortie - noms de colonnes du projet</name>
+    <type>SelectValues</type>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3880</xloc>
+      <yloc>971</yloc>
+    </GUI>
+    <fields>
+      <field>
+        <name>ID_Personne</name>
+        <rename>ID_Personne</rename>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>Nom</name>
+        <rename>Nom</rename>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>Prénom</name>
+        <rename>Prenom</rename>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>Adresse</name>
+        <rename>Adresse</rename>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>CSP</name>
+        <rename>CSP</rename>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <select_unspecified>N</select_unspecified>
+    </fields>
+  </transform>
+</pipeline>

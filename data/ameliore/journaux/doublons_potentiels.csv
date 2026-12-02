@@ -1,0 +1,7 @@
+P_ID;P_Nom;P_Prenom;P_CSP;E_ID;E_Nom;E_Prenom;E_CSP;sim_nom;sim_prenom;decision;P_Adresse;E_Adresse
+5;Bernard;Sophie;3;BerSop;Bernard;Sophie;3;1.000;1.000;A_VERIFIER;Paris, 76 BLANCHE;Evry-Courcouronnes, 312 PABLO NERUDA
+6;Dubois;Karim;2;DubKar;Dubois;Karim;2;1.000;1.000;A_VERIFIER;Paris, 18 ARTHUR GROUSSIER;Evry-Courcouronnes, 8 VOLTAIRE
+2;Dupont;Julien;5;DupJul;Dupont;Julien;5;1.000;1.000;A_VERIFIER;Paris, 17 BELHOMME;Evry-Courcouronnes, 19 AGUADO
+3;Lefèvre;Amélie;4;LefAmé;Lefèvre;Amélie;4;1.000;1.000;A_VERIFIER;Paris, 91 BROCA;Evry-Courcouronnes, 4 VOLTAIRE
+1;Martin;Claire;3;MarCla;Martin;Claire;3;1.000;1.000;A_VERIFIER;Paris, 20 ARTHUR GROUSSIER;
+4;Moreau;Thomas;6;MorTho;Moreau;Thomas;6;1.000;1.000;A_VERIFIER;Paris, 20 ARTHUR GROUSSIER;Evry-Courcouronnes, 409 JACQUES PREVERT

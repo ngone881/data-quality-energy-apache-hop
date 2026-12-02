@@ -1,0 +1,3 @@
+ID;Facteur;Source;Objet;Regle;Nb_OK;Nb_Total;Score;Detail;Phase;ID_Lancement;ID_Execution;Date_Heure;Pipeline;Version_Donnees
+M38;Exactitude;S1 Paris;Consommation.NB_KW_Jour;"valeur dans (1 ; 50) kWh par jour";13;13;1.000;;apres;ffa38658-4881-4768-8540-8b9bc9d13aa5;1e16236d-27e9-4e08-8465-3f25b71b5db1;2026-12-02T12:04:31.032563Z;Evaluation_Exactitude;ameliore
+M39;Exactitude;S2 Evry;Consommation.NB_KW_Jour;"valeur dans (1 ; 50) kWh par jour";11;11;1.000;;apres;ffa38658-4881-4768-8540-8b9bc9d13aa5;1e16236d-27e9-4e08-8465-3f25b71b5db1;2026-12-02T12:04:31.032563Z;Evaluation_Exactitude;ameliore

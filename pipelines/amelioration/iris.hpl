@@ -1,0 +1,1719 @@
+<?xml version='1.0' encoding='utf-8'?>
+<pipeline>
+  <info>
+    <capture_transform_performance>N</capture_transform_performance>
+    <transform_performance_capturing_delay>1000</transform_performance_capturing_delay>
+    <transform_performance_capturing_size_limit>100</transform_performance_capturing_size_limit>
+    <pipeline_type>Normal</pipeline_type>
+    <pipeline_status>0</pipeline_status>
+    <parameters>
+      <parameter>
+        <name>OUTPUT_DIR</name>
+        <default_value>${PROJECT_HOME}/data/ameliore</default_value>
+      </parameter>
+      <parameter>
+        <name>SOURCE_ODS</name>
+        <default_value>${PROJECT_HOME}/data/sources/Données.ods</default_value>
+      </parameter>
+      <parameter>
+        <name>PARIS_UNIT_FACTOR</name>
+        <default_value>0.001</default_value>
+      </parameter>
+      <parameter>
+        <name>REFERENCE_IRIS</name>
+        <default_value>${PROJECT_HOME}/data/reference/iris_reference.csv</default_value>
+      </parameter>
+      <parameter>
+        <name>PARIS_CONSO_CSV</name>
+        <default_value>${OUTPUT_DIR}/consommation_paris.csv</default_value>
+      </parameter>
+    </parameters>
+    <name>ameliorer_iris</name>
+    <name_sync_with_filename>N</name_sync_with_filename>
+    <created_user>-</created_user>
+    <modified_user>-</modified_user>
+    <created_date>2026/11/29 05:11:14.189</created_date>
+    <modified_date>2026/11/29 05:11:14.189</modified_date>
+  </info>
+  <transform>
+    <type>ExcelInput</type>
+    <name>Lire IRIS</name>
+    <file>
+      <name>${SOURCE_ODS}</name>
+      <file_required>Y</file_required>
+      <include_subfolders>N</include_subfolders>
+    </file>
+    <sheets>
+      <sheet>
+        <name>IRIS</name>
+        <startrow>0</startrow>
+        <startcol>0</startcol>
+        <is_regex>N</is_regex>
+      </sheet>
+    </sheets>
+    <sheetfield>table</sheetfield>
+    <header>Y</header>
+    <ignore_fields>N</ignore_fields>
+    <stoponempty>N</stoponempty>
+    <noempty>Y</noempty>
+    <sheetrownumfield>ligne</sheetrownumfield>
+    <limit>0</limit>
+    <fields>
+      <field>
+        <name>ID_Rue</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>ID_Ville</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>ID_IRIS</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+    </fields>
+    <strict_types>N</strict_types>
+    <error_ignored>N</error_ignored>
+    <error_line_skipped>N</error_line_skipped>
+    <accept_filenames>N</accept_filenames>
+    <add_to_result_filenames>N</add_to_result_filenames>
+    <spreadsheet_type>ODS</spreadsheet_type>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>110</xloc>
+      <yloc>485</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Garder valeurs originales</name>
+    <formulas>
+      <formula>
+        <field_name>original_ID_Rue</field_name>
+        <formula>IF(ISBLANK([ID_Rue]),"",[ID_Rue])</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>original_ID_Ville</field_name>
+        <formula>IF(ISBLANK([ID_Ville]),"",[ID_Ville])</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>original_ID_IRIS</field_name>
+        <formula>IF(ISBLANK([ID_IRIS]),"",[ID_IRIS])</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>400</xloc>
+      <yloc>485</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>StringOperations</type>
+    <name>Homogeneite - espaces exterieurs</name>
+    <fields>
+      <field>
+        <in_stream_name>ID_Rue</in_stream_name>
+        <out_stream_name />
+        <trim_type>both</trim_type>
+        <lower_upper>none</lower_upper>
+        <init_cap>no</init_cap>
+        <mask_xml>none</mask_xml>
+        <digits>none</digits>
+        <remove_special_characters>none</remove_special_characters>
+        <padding_type>none</padding_type>
+      </field>
+      <field>
+        <in_stream_name>ID_Ville</in_stream_name>
+        <out_stream_name />
+        <trim_type>both</trim_type>
+        <lower_upper>none</lower_upper>
+        <init_cap>no</init_cap>
+        <mask_xml>none</mask_xml>
+        <digits>none</digits>
+        <remove_special_characters>none</remove_special_characters>
+        <padding_type>none</padding_type>
+      </field>
+      <field>
+        <in_stream_name>ID_IRIS</in_stream_name>
+        <out_stream_name />
+        <trim_type>both</trim_type>
+        <lower_upper>none</lower_upper>
+        <init_cap>no</init_cap>
+        <mask_xml>none</mask_xml>
+        <digits>none</digits>
+        <remove_special_characters>none</remove_special_characters>
+        <padding_type>none</padding_type>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>690</xloc>
+      <yloc>485</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>ReplaceString</type>
+    <name>Homogeneite - espaces multiples</name>
+    <fields>
+      <field>
+        <in_stream_name>ID_Rue</in_stream_name>
+        <out_stream_name />
+        <use_regex>Y</use_regex>
+        <replace_string>\s+</replace_string>
+        <replace_by_string> </replace_by_string>
+        <set_empty_string>N</set_empty_string>
+        <whole_word>N</whole_word>
+        <case_sensitive>Y</case_sensitive>
+        <is_unicode>Y</is_unicode>
+      </field>
+      <field>
+        <in_stream_name>ID_Ville</in_stream_name>
+        <out_stream_name />
+        <use_regex>Y</use_regex>
+        <replace_string>\s+</replace_string>
+        <replace_by_string> </replace_by_string>
+        <set_empty_string>N</set_empty_string>
+        <whole_word>N</whole_word>
+        <case_sensitive>Y</case_sensitive>
+        <is_unicode>Y</is_unicode>
+      </field>
+      <field>
+        <in_stream_name>ID_IRIS</in_stream_name>
+        <out_stream_name />
+        <use_regex>Y</use_regex>
+        <replace_string>\s+</replace_string>
+        <replace_by_string> </replace_by_string>
+        <set_empty_string>N</set_empty_string>
+        <whole_word>N</whole_word>
+        <case_sensitive>Y</case_sensitive>
+        <is_unicode>Y</is_unicode>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>980</xloc>
+      <yloc>485</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Homogeneite - voie majuscule sans accents</name>
+    <formulas>
+      <formula>
+        <field_name>ID_Rue</field_name>
+        <formula>SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(UPPER([ID_Rue]),"É","E"),"È","E"),"Ê","E"),"Ë","E"),"À","A"),"Â","A"),"Î","I"),"Ï","I"),"Ô","O"),"Ù","U"),"Û","U"),"Ç","C")</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field>ID_Rue</replace_field>
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1270</xloc>
+      <yloc>485</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>ReplaceString</type>
+    <name>Homogeneite - retirer type initial de voie</name>
+    <fields>
+      <field>
+        <in_stream_name>ID_Rue</in_stream_name>
+        <out_stream_name />
+        <use_regex>Y</use_regex>
+        <replace_string>^(RUE|BOULEVARD|PLACE|SQUARE|ALLEE|AVENUE|IMPASSE|CHEMIN)\s+</replace_string>
+        <replace_by_string />
+        <set_empty_string>Y</set_empty_string>
+        <whole_word>N</whole_word>
+        <case_sensitive>Y</case_sensitive>
+        <is_unicode>Y</is_unicode>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1560</xloc>
+      <yloc>485</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Homogeneite - unifier quartier AGUADO</name>
+    <formulas>
+      <formula>
+        <field_name>ID_IRIS</field_name>
+        <formula>IF(UPPER([ID_IRIS])="AGUADO","AGUADO",[ID_IRIS])</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field>ID_IRIS</replace_field>
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1850</xloc>
+      <yloc>485</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>FilterRows</type>
+    <name>Unicite - BROCA code postal incompatible ?</name>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <operator>-</operator>
+        <leftvalue>broca_a_ecarter</leftvalue>
+        <function>=</function>
+        <value>
+          <name>constant</name>
+          <type>Integer</type>
+          <text>1</text>
+          <length>-1</length>
+          <precision>-1</precision>
+          <isnull>N</isnull>
+        </value>
+      </condition>
+    </compare>
+    <send_true_to>Oui - correspondance ecartee</send_true_to>
+    <send_false_to>Non - correspondance conservee</send_false_to>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>2140</xloc>
+      <yloc>485</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Dummy</type>
+    <name>Oui - correspondance ecartee</name>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>2430</xloc>
+      <yloc>485</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Dummy</type>
+    <name>Non - correspondance conservee</name>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>2430</xloc>
+      <yloc>675</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>TextFileOutput</type>
+    <name>Ecrire correspondance BROCA ecartee</name>
+    <compression>None</compression>
+    <create_parent_folder>Y</create_parent_folder>
+    <separator>;</separator>
+    <enclosure>"</enclosure>
+    <enclosure_forced>Y</enclosure_forced>
+    <enclosure_fix_disabled>N</enclosure_fix_disabled>
+    <header>Y</header>
+    <footer>N</footer>
+    <format>UNIX</format>
+    <encoding>UTF-8</encoding>
+    <fileNameInField>N</fileNameInField>
+    <ignore_fields>N</ignore_fields>
+    <file>
+      <name>${OUTPUT_DIR}/journaux/iris_correspondances_ecartees.csv</name>
+      <do_not_open_new_file_init>N</do_not_open_new_file_init>
+      <extension />
+      <append>N</append>
+      <split>N</split>
+      <haspartno>N</haspartno>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <SpecifyFormat>N</SpecifyFormat>
+      <add_to_result_filenames>Y</add_to_result_filenames>
+      <pad>N</pad>
+      <fast_dump>N</fast_dump>
+    </file>
+    <fields>
+      <field>
+        <name>ID_Rue</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>ID_Ville</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>ID_IRIS</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>2720</xloc>
+      <yloc>485</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>MemoryGroupBy</type>
+    <name>Unicite - compter par ville et voie</name>
+    <group>
+      <field>
+        <name>ID_Ville</name>
+      </field>
+      <field>
+        <name>ID_Rue</name>
+      </field>
+    </group>
+    <fields>
+      <field>
+        <aggregate>occurrences</aggregate>
+        <subject>ligne</subject>
+        <type>COUNT_ALL</type>
+        <valuefield />
+      </field>
+    </fields>
+    <give_back_row>N</give_back_row>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>2720</xloc>
+      <yloc>675</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>FilterRows</type>
+    <name>Unicite - reference ambigue ?</name>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <operator>-</operator>
+        <leftvalue>occurrences</leftvalue>
+        <function>&gt;</function>
+        <value>
+          <name>constant</name>
+          <type>Integer</type>
+          <text>1</text>
+          <length>-1</length>
+          <precision>-1</precision>
+          <isnull>N</isnull>
+        </value>
+        <conditions />
+      </condition>
+    </compare>
+    <send_true_to>Oui - ambiguite a verifier</send_true_to>
+    <send_false_to>Non - reference unique</send_false_to>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3010</xloc>
+      <yloc>485</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Dummy</type>
+    <name>Oui - ambiguite a verifier</name>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3300</xloc>
+      <yloc>485</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Dummy</type>
+    <name>Non - reference unique</name>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3300</xloc>
+      <yloc>675</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>TextFileOutput</type>
+    <name>Ecrire ambiguites restantes</name>
+    <compression>None</compression>
+    <create_parent_folder>Y</create_parent_folder>
+    <separator>;</separator>
+    <enclosure>"</enclosure>
+    <enclosure_forced>Y</enclosure_forced>
+    <enclosure_fix_disabled>N</enclosure_fix_disabled>
+    <header>Y</header>
+    <footer>N</footer>
+    <format>UNIX</format>
+    <encoding>UTF-8</encoding>
+    <fileNameInField>N</fileNameInField>
+    <ignore_fields>N</ignore_fields>
+    <file>
+      <name>${OUTPUT_DIR}/journaux/iris_cles_ambigues.csv</name>
+      <do_not_open_new_file_init>N</do_not_open_new_file_init>
+      <extension />
+      <append>N</append>
+      <split>N</split>
+      <haspartno>N</haspartno>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <SpecifyFormat>N</SpecifyFormat>
+      <add_to_result_filenames>Y</add_to_result_filenames>
+      <pad>N</pad>
+      <fast_dump>N</fast_dump>
+    </file>
+    <fields>
+      <field>
+        <name>ID_Ville</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>ID_Rue</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>occurrences</name>
+        <type>Integer</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3590</xloc>
+      <yloc>485</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Journal - comparer avant et apres</name>
+    <formulas>
+      <formula>
+        <field_name>table_source</field_name>
+        <formula>"IRIS"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>identifiant</field_name>
+        <formula>[ID_Rue]</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>final_ID_Rue</field_name>
+        <formula>IF(ISBLANK([ID_Rue]),"",[ID_Rue]&amp;"")</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>final_ID_Ville</field_name>
+        <formula>IF(ISBLANK([ID_Ville]),"",[ID_Ville]&amp;"")</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>final_ID_IRIS</field_name>
+        <formula>IF(ISBLANK([ID_IRIS]),"",[ID_IRIS]&amp;"")</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>2720</xloc>
+      <yloc>865</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Normaliser</type>
+    <name>Journal - une correction par colonne</name>
+    <typefield>colonne</typefield>
+    <fields>
+      <field>
+        <name>original_ID_Rue</name>
+        <value>ID_Rue</value>
+        <norm>valeur_originale</norm>
+      </field>
+      <field>
+        <name>final_ID_Rue</name>
+        <value>ID_Rue</value>
+        <norm>valeur_finale</norm>
+      </field>
+      <field>
+        <name>original_ID_Ville</name>
+        <value>ID_Ville</value>
+        <norm>valeur_originale</norm>
+      </field>
+      <field>
+        <name>final_ID_Ville</name>
+        <value>ID_Ville</value>
+        <norm>valeur_finale</norm>
+      </field>
+      <field>
+        <name>original_ID_IRIS</name>
+        <value>ID_IRIS</value>
+        <norm>valeur_originale</norm>
+      </field>
+      <field>
+        <name>final_ID_IRIS</name>
+        <value>ID_IRIS</value>
+        <norm>valeur_finale</norm>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3010</xloc>
+      <yloc>675</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>FilterRows</type>
+    <name>Journal - valeur modifiee ?</name>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <operator>-</operator>
+        <leftvalue>valeur_originale</leftvalue>
+        <function>&lt;&gt;</function>
+        <rightvalue>valeur_finale</rightvalue>
+        <conditions />
+      </condition>
+    </compare>
+    <send_true_to>Oui - correction</send_true_to>
+    <send_false_to>Non - inchangee</send_false_to>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3300</xloc>
+      <yloc>865</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Dummy</type>
+    <name>Oui - correction</name>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3590</xloc>
+      <yloc>675</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Dummy</type>
+    <name>Non - inchangee</name>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3590</xloc>
+      <yloc>865</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Journal - facteur regle et statut</name>
+    <formulas>
+      <formula>
+        <field_name>facteur</field_name>
+        <formula>IF(AND([valeur_originale]="",OR([colonne]="NB_KW_Jour",[colonne]="Salair_Moyen")),"Completude",IF(OR([colonne]="Code_Postal",[colonne]="CSP",[colonne]="ID_CSP",[colonne]="ID_Adr",[colonne]="ID_Personne",[colonne]="Salaire_Min",[colonne]="Salaire_Max",[colonne]="Salair_Moyen"),"Conformite","Homogeneite"))</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>regle</field_name>
+        <formula>IF(AND([valeur_originale]="",OR([colonne]="NB_KW_Jour",[colonne]="Salair_Moyen")),"Moyenne calculee sur les observations valides du flux",IF([colonne]="Adresse","Ville numero avec suffixe conserve et voie sans type initial",IF([colonne]="CSP","Codes S3, conserver les libelles inconnus",IF([colonne]="Code_Postal","Code postal texte corrige selon le perimetre","Normaliser format espaces casse ou identifiant"))))</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>statut</field_name>
+        <formula>IF(AND([valeur_originale]="",OR([colonne]="NB_KW_Jour",[colonne]="Salair_Moyen")),"estime","corrige")</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3880</xloc>
+      <yloc>485</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>TextFileOutput</type>
+    <name>Ecrire journal corrections</name>
+    <compression>None</compression>
+    <create_parent_folder>Y</create_parent_folder>
+    <separator>;</separator>
+    <enclosure>"</enclosure>
+    <enclosure_forced>Y</enclosure_forced>
+    <enclosure_fix_disabled>N</enclosure_fix_disabled>
+    <header>Y</header>
+    <footer>N</footer>
+    <format>UNIX</format>
+    <encoding>UTF-8</encoding>
+    <fileNameInField>N</fileNameInField>
+    <ignore_fields>N</ignore_fields>
+    <file>
+      <name>${OUTPUT_DIR}/journaux/iris_corrections.csv</name>
+      <do_not_open_new_file_init>N</do_not_open_new_file_init>
+      <extension />
+      <append>N</append>
+      <split>N</split>
+      <haspartno>N</haspartno>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <SpecifyFormat>N</SpecifyFormat>
+      <add_to_result_filenames>Y</add_to_result_filenames>
+      <pad>N</pad>
+      <fast_dump>N</fast_dump>
+    </file>
+    <fields>
+      <field>
+        <name>table_source</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>identifiant</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>colonne</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>valeur_originale</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>valeur_finale</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>facteur</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>regle</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>statut</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>4170</xloc>
+      <yloc>485</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>TextFileOutput</type>
+    <name>Ecrire table amelioree</name>
+    <compression>None</compression>
+    <create_parent_folder>Y</create_parent_folder>
+    <separator>;</separator>
+    <enclosure>"</enclosure>
+    <enclosure_forced>Y</enclosure_forced>
+    <enclosure_fix_disabled>N</enclosure_fix_disabled>
+    <header>Y</header>
+    <footer>N</footer>
+    <format>UNIX</format>
+    <encoding>UTF-8</encoding>
+    <fileNameInField>N</fileNameInField>
+    <ignore_fields>N</ignore_fields>
+    <file>
+      <name>${OUTPUT_DIR}/iris.csv</name>
+      <do_not_open_new_file_init>N</do_not_open_new_file_init>
+      <extension />
+      <append>N</append>
+      <split>N</split>
+      <haspartno>N</haspartno>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <SpecifyFormat>N</SpecifyFormat>
+      <add_to_result_filenames>Y</add_to_result_filenames>
+      <pad>N</pad>
+      <fast_dump>N</fast_dump>
+    </file>
+    <fields>
+      <field>
+        <name>ID_Rue</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>ID_Ville</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>ID_IRIS</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>2720</xloc>
+      <yloc>1055</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <order>
+    <hop>
+      <from>Lire IRIS</from>
+      <to>Garder valeurs originales</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Garder valeurs originales</from>
+      <to>Homogeneite - espaces exterieurs</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Homogeneite - espaces exterieurs</from>
+      <to>Homogeneite - espaces multiples</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Homogeneite - espaces multiples</from>
+      <to>Homogeneite - voie majuscule sans accents</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Homogeneite - voie majuscule sans accents</from>
+      <to>Homogeneite - retirer type initial de voie</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Homogeneite - retirer type initial de voie</from>
+      <to>Homogeneite - unifier quartier AGUADO</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Homogeneite - unifier quartier AGUADO</from>
+      <to>Reference - cle du quartier</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Unicite - BROCA code postal incompatible ?</from>
+      <to>Oui - correspondance ecartee</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Unicite - BROCA code postal incompatible ?</from>
+      <to>Non - correspondance conservee</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Oui - correspondance ecartee</from>
+      <to>Ecrire correspondance BROCA ecartee</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Non - correspondance conservee</from>
+      <to>Unicite - compter par ville et voie</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Unicite - compter par ville et voie</from>
+      <to>Unicite - reference ambigue ?</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Unicite - reference ambigue ?</from>
+      <to>Oui - ambiguite a verifier</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Unicite - reference ambigue ?</from>
+      <to>Non - reference unique</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Oui - ambiguite a verifier</from>
+      <to>Ecrire ambiguites restantes</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Non - correspondance conservee</from>
+      <to>Journal - comparer avant et apres</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Journal - comparer avant et apres</from>
+      <to>Journal - une correction par colonne</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Journal - une correction par colonne</from>
+      <to>Journal - valeur modifiee ?</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Journal - valeur modifiee ?</from>
+      <to>Oui - correction</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Journal - valeur modifiee ?</from>
+      <to>Non - inchangee</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Oui - correction</from>
+      <to>Journal - facteur regle et statut</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Journal - facteur regle et statut</from>
+      <to>Ecrire journal corrections</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Non - correspondance conservee</from>
+      <to>Ecrire table amelioree</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Reference - lire quartiers et codes postaux</from>
+      <to>Reference - compter les correspondances</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Reference - cle du quartier</from>
+      <to>Reference - trouver le quartier sans supprimer la ligne</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Reference - compter les correspondances</from>
+      <to>Reference - trouver le quartier sans supprimer la ligne</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Reference - lire les codes postaux des releves Paris</from>
+      <to>Reference - compter les codes postaux par voie</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Reference - trouver le quartier sans supprimer la ligne</from>
+      <to>Reference - rapprocher voie et code postal</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Reference - compter les codes postaux par voie</from>
+      <to>Reference - rapprocher voie et code postal</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Reference - rapprocher voie et code postal</from>
+      <to>Reference - nom officiel et decision BROCA</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Reference - nom officiel et decision BROCA</from>
+      <to>Reference - manque ou ambiguite ?</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Reference - manque ou ambiguite ?</from>
+      <to>Oui - reference a verifier</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Reference - manque ou ambiguite ?</from>
+      <to>Non - reference documentee</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Oui - reference a verifier</from>
+      <to>Ecrire les references a verifier</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Reference - nom officiel et decision BROCA</from>
+      <to>Unicite - BROCA code postal incompatible ?</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <notepads>
+    <notepad>
+      <note>IRIS - RÉFÉRENTIEL ET CODE POSTAL
+1. Lire la feuille IRIS et garder les valeurs originales pour le journal.
+2. Nettoyer les voies pour les jointures. Lire le référentiel iris_reference.csv.
+3. Lire les codes postaux de Consommation Paris déjà améliorée : exécuter Paris avant IRIS.
+4. Pour BROCA seulement, comparer le code postal de chaque IRIS à celui des relevés.
+   Une référence documentée du 5e correspond à 75005 ; écarter la correspondance incompatible.
+5. Une référence absente ou ambiguë est conservée et signalée ; ne pas supprimer les autres rues de Paris.
+6. Utiliser le nom du référentiel, par exemple Aguado, puis contrôler les clés ville + voie.
+7. Écrire la table, les corrections, les références à vérifier et les correspondances écartées.
+Le référentiel du nouveau projet est conservé. Sa provenance doit être documentée dans le rapport.
+Aucun rattachement VOLTAIRE ou PIERRE ET MARIE CURIE n’est inventé.</note>
+      <markdown>N</markdown>
+      <notetype>GENERAL</notetype>
+      <fontname>Arial</fontname>
+      <fontsize>12</fontsize>
+      <fontbold>N</fontbold>
+      <fontitalic>N</fontitalic>
+      <fontcolorred>25</fontcolorred>
+      <fontcolorgreen>25</fontcolorgreen>
+      <fontcolorblue>25</fontcolorblue>
+      <backgroundcolorred>255</backgroundcolorred>
+      <backgroundcolorgreen>255</backgroundcolorgreen>
+      <backgroundcolorblue>255</backgroundcolorblue>
+      <bordercolorred>190</bordercolorred>
+      <bordercolorgreen>190</bordercolorgreen>
+      <bordercolorblue>190</bordercolorblue>
+      <xloc>35</xloc>
+      <yloc>25</yloc>
+      <width>1420</width>
+      <height>390</height>
+    </notepad>
+  </notepads>
+  <attributes />
+  <transform_error_handling />
+  <transform>
+    <name>Reference - cle du quartier</name>
+    <type>Formula</type>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>100</xloc>
+      <yloc>1366</yloc>
+    </GUI>
+    <formulas>
+      <formula>
+        <field_name>cle_reference</field_name>
+        <formula>UPPER(TRIM([ID_IRIS]))</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+  </transform>
+  <transform>
+    <name>Reference - lire quartiers et codes postaux</name>
+    <type>CSVInput</type>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>520</xloc>
+      <yloc>1366</yloc>
+    </GUI>
+    <filename>${REFERENCE_IRIS}</filename>
+    <header>Y</header>
+    <separator>;</separator>
+    <enclosure>"</enclosure>
+    <encoding>UTF-8</encoding>
+    <buffer_size>50000</buffer_size>
+    <lazy_conversion>N</lazy_conversion>
+    <parallel>N</parallel>
+    <newline_possible>Y</newline_possible>
+    <fields>
+      <field>
+        <name>Cle</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>ID_IRIS_ref</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>Ville_ref</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>CP_IRIS</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+    </fields>
+  </transform>
+  <transform>
+    <name>Reference - compter les correspondances</name>
+    <type>MemoryGroupBy</type>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>940</xloc>
+      <yloc>1366</yloc>
+    </GUI>
+    <group>
+      <field>
+        <name>Cle</name>
+      </field>
+    </group>
+    <fields>
+      <field>
+        <aggregate>nb_reference</aggregate>
+        <subject>Cle</subject>
+        <type>COUNT_ALL</type>
+        <valuefield />
+      </field>
+      <field>
+        <aggregate>nom_reference</aggregate>
+        <subject>ID_IRIS_ref</subject>
+        <type>FIRST</type>
+        <valuefield />
+      </field>
+      <field>
+        <aggregate>ville_reference</aggregate>
+        <subject>Ville_ref</subject>
+        <type>FIRST</type>
+        <valuefield />
+      </field>
+      <field>
+        <aggregate>cp_reference</aggregate>
+        <subject>CP_IRIS</subject>
+        <type>FIRST</type>
+        <valuefield />
+      </field>
+    </fields>
+    <give_back_row>N</give_back_row>
+  </transform>
+  <transform>
+    <name>Reference - trouver le quartier sans supprimer la ligne</name>
+    <type>StreamLookup</type>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1360</xloc>
+      <yloc>1366</yloc>
+    </GUI>
+    <from>Reference - compter les correspondances</from>
+    <input_sorted>N</input_sorted>
+    <preserve_memory>Y</preserve_memory>
+    <sorted_list>N</sorted_list>
+    <integer_pair>N</integer_pair>
+    <lookup>
+      <key>
+        <name>cle_reference</name>
+        <field>Cle</field>
+      </key>
+      <value>
+        <name>nb_reference</name>
+        <rename>nb_reference</rename>
+        <default />
+        <type>Integer</type>
+      </value>
+      <value>
+        <name>nom_reference</name>
+        <rename>nom_reference</rename>
+        <default />
+        <type>String</type>
+      </value>
+      <value>
+        <name>ville_reference</name>
+        <rename>ville_reference</rename>
+        <default />
+        <type>String</type>
+      </value>
+      <value>
+        <name>cp_reference</name>
+        <rename>cp_reference</rename>
+        <default />
+        <type>String</type>
+      </value>
+    </lookup>
+  </transform>
+  <transform>
+    <name>Reference - lire les codes postaux des releves Paris</name>
+    <type>CSVInput</type>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1780</xloc>
+      <yloc>1366</yloc>
+    </GUI>
+    <filename>${PARIS_CONSO_CSV}</filename>
+    <header>Y</header>
+    <separator>;</separator>
+    <enclosure>"</enclosure>
+    <encoding>UTF-8</encoding>
+    <buffer_size>50000</buffer_size>
+    <lazy_conversion>N</lazy_conversion>
+    <parallel>N</parallel>
+    <newline_possible>Y</newline_possible>
+    <fields>
+      <field>
+        <name>ID_Adr</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>N</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>Nom_Rue</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>Code_Postal</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>NB_KW_Jour</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+    </fields>
+  </transform>
+  <transform>
+    <name>Reference - compter les codes postaux par voie</name>
+    <type>MemoryGroupBy</type>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>2200</xloc>
+      <yloc>1366</yloc>
+    </GUI>
+    <group>
+      <field>
+        <name>Nom_Rue</name>
+      </field>
+    </group>
+    <fields>
+      <field>
+        <aggregate>nb_codes_postaux</aggregate>
+        <subject>Code_Postal</subject>
+        <type>COUNT_DISTINCT</type>
+        <valuefield />
+      </field>
+      <field>
+        <aggregate>cp_releve</aggregate>
+        <subject>Code_Postal</subject>
+        <type>FIRST</type>
+        <valuefield />
+      </field>
+    </fields>
+    <give_back_row>N</give_back_row>
+  </transform>
+  <transform>
+    <name>Reference - rapprocher voie et code postal</name>
+    <type>StreamLookup</type>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>100</xloc>
+      <yloc>1596</yloc>
+    </GUI>
+    <from>Reference - compter les codes postaux par voie</from>
+    <input_sorted>N</input_sorted>
+    <preserve_memory>Y</preserve_memory>
+    <sorted_list>N</sorted_list>
+    <integer_pair>N</integer_pair>
+    <lookup>
+      <key>
+        <name>ID_Rue</name>
+        <field>Nom_Rue</field>
+      </key>
+      <value>
+        <name>nb_codes_postaux</name>
+        <rename>nb_codes_postaux</rename>
+        <default />
+        <type>Integer</type>
+      </value>
+      <value>
+        <name>cp_releve</name>
+        <rename>cp_releve</rename>
+        <default />
+        <type>String</type>
+      </value>
+    </lookup>
+  </transform>
+  <transform>
+    <name>Reference - nom officiel et decision BROCA</name>
+    <type>Formula</type>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>520</xloc>
+      <yloc>1596</yloc>
+    </GUI>
+    <formulas>
+      <formula>
+        <field_name>ID_IRIS</field_name>
+        <formula>IF(AND([nb_reference]=1,[ville_reference]=[ID_Ville]),[nom_reference],[ID_IRIS])</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field>ID_IRIS</replace_field>
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>broca_a_ecarter</field_name>
+        <formula>IF(AND([ID_Rue]="BROCA",[ID_Ville]="Paris",[nb_reference]=1,[ville_reference]=[ID_Ville],[nb_codes_postaux]=1,NOT(ISBLANK([cp_reference])),NOT(ISBLANK([cp_releve]))),IF([cp_reference]&lt;&gt;[cp_releve],1,0),0)</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>reference_a_verifier</field_name>
+        <formula>IF(OR(ISBLANK([nb_reference]),[nb_reference]&lt;&gt;1,[ville_reference]&lt;&gt;[ID_Ville],AND([ID_Rue]="BROCA",[ID_Ville]="Paris",OR(ISBLANK([nb_codes_postaux]),[nb_codes_postaux]&lt;&gt;1,ISBLANK([cp_reference])))),1,0)</formula>
+        <value_type>5</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+  </transform>
+  <transform>
+    <name>Reference - manque ou ambiguite ?</name>
+    <type>FilterRows</type>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>940</xloc>
+      <yloc>1596</yloc>
+    </GUI>
+    <send_true_to>Oui - reference a verifier</send_true_to>
+    <send_false_to>Non - reference documentee</send_false_to>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <operator>-</operator>
+        <leftvalue>reference_a_verifier</leftvalue>
+        <function>=</function>
+        <value>
+          <name>constant</name>
+          <type>Integer</type>
+          <text>1</text>
+          <length>-1</length>
+          <precision>-1</precision>
+          <isnull>N</isnull>
+        </value>
+      </condition>
+    </compare>
+  </transform>
+  <transform>
+    <name>Oui - reference a verifier</name>
+    <type>Dummy</type>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1360</xloc>
+      <yloc>1596</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Non - reference documentee</name>
+    <type>Dummy</type>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1780</xloc>
+      <yloc>1596</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Ecrire les references a verifier</name>
+    <type>TextFileOutput</type>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>2200</xloc>
+      <yloc>1596</yloc>
+    </GUI>
+    <separator>;</separator>
+    <enclosure>"</enclosure>
+    <enclosure_forced>Y</enclosure_forced>
+    <enclosure_fix_disabled>N</enclosure_fix_disabled>
+    <header>Y</header>
+    <footer>N</footer>
+    <format>UNIX</format>
+    <encoding>UTF-8</encoding>
+    <compression>None</compression>
+    <create_parent_folder>Y</create_parent_folder>
+    <file>
+      <name>${OUTPUT_DIR}/journaux/iris_references_a_verifier.csv</name>
+      <extension />
+      <append>N</append>
+      <split>N</split>
+      <haspartno>N</haspartno>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <do_not_open_new_file_init>N</do_not_open_new_file_init>
+      <add_to_result_filenames>Y</add_to_result_filenames>
+      <fast_dump>N</fast_dump>
+      <pad>N</pad>
+    </file>
+    <fields>
+      <field>
+        <name>ID_Rue</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <format />
+        <decimal>.</decimal>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>ID_Ville</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <format />
+        <decimal>.</decimal>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>ID_IRIS</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <format />
+        <decimal>.</decimal>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>cp_reference</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <format />
+        <decimal>.</decimal>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+      <field>
+        <name>cp_releve</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <format />
+        <decimal>.</decimal>
+        <trim_type>none</trim_type>
+        <nullif />
+      </field>
+    </fields>
+  </transform>
+</pipeline>

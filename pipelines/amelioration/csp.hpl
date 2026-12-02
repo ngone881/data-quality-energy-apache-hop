@@ -1,0 +1,1773 @@
+<?xml version='1.0' encoding='utf-8'?>
+<pipeline>
+  <info>
+    <capture_transform_performance>N</capture_transform_performance>
+    <transform_performance_capturing_delay>1000</transform_performance_capturing_delay>
+    <transform_performance_capturing_size_limit>100</transform_performance_capturing_size_limit>
+    <pipeline_type>Normal</pipeline_type>
+    <pipeline_status>0</pipeline_status>
+    <parameters>
+      <parameter>
+        <name>OUTPUT_DIR</name>
+        <default_value>${PROJECT_HOME}/data/ameliore</default_value>
+      </parameter>
+      <parameter>
+        <name>SOURCE_ODS</name>
+        <default_value>${PROJECT_HOME}/data/sources/Données.ods</default_value>
+      </parameter>
+      <parameter>
+        <name>PARIS_UNIT_FACTOR</name>
+        <default_value>0.001</default_value>
+      </parameter>
+    </parameters>
+    <name>ameliorer_csp</name>
+    <name_sync_with_filename>N</name_sync_with_filename>
+    <created_user>-</created_user>
+    <modified_user>-</modified_user>
+    <created_date>2026/11/29 05:11:13.329</created_date>
+    <modified_date>2026/11/29 05:11:13.329</modified_date>
+  </info>
+  <transform>
+    <type>ExcelInput</type>
+    <name>Lire CSP</name>
+    <file>
+      <name>${SOURCE_ODS}</name>
+      <file_required>Y</file_required>
+      <include_subfolders>N</include_subfolders>
+    </file>
+    <sheets>
+      <sheet>
+        <name>CSP</name>
+        <startrow>0</startrow>
+        <startcol>0</startcol>
+        <is_regex>N</is_regex>
+      </sheet>
+    </sheets>
+    <sheetfield>table</sheetfield>
+    <header>Y</header>
+    <ignore_fields>N</ignore_fields>
+    <stoponempty>N</stoponempty>
+    <noempty>Y</noempty>
+    <sheetrownumfield>ligne</sheetrownumfield>
+    <limit>0</limit>
+    <fields>
+      <field>
+        <name>ID_CSP</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>Desc</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>Salair_Moyen</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>Salaire_Min</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>Salaire_Max</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+    </fields>
+    <strict_types>N</strict_types>
+    <error_ignored>N</error_ignored>
+    <error_line_skipped>N</error_line_skipped>
+    <accept_filenames>N</accept_filenames>
+    <add_to_result_filenames>N</add_to_result_filenames>
+    <spreadsheet_type>ODS</spreadsheet_type>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>110</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Garder valeurs originales</name>
+    <formulas>
+      <formula>
+        <field_name>original_ID_CSP</field_name>
+        <formula>IF(ISBLANK([ID_CSP]),"",[ID_CSP])</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>original_Desc</field_name>
+        <formula>IF(ISBLANK([Desc]),"",[Desc])</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>original_Salair_Moyen</field_name>
+        <formula>IF(ISBLANK([Salair_Moyen]),"",[Salair_Moyen])</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>original_Salaire_Min</field_name>
+        <formula>IF(ISBLANK([Salaire_Min]),"",[Salaire_Min])</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>original_Salaire_Max</field_name>
+        <formula>IF(ISBLANK([Salaire_Max]),"",[Salaire_Max])</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>400</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>StringOperations</type>
+    <name>Homogeneite - espaces exterieurs</name>
+    <fields>
+      <field>
+        <in_stream_name>ID_CSP</in_stream_name>
+        <out_stream_name />
+        <trim_type>both</trim_type>
+        <lower_upper>none</lower_upper>
+        <init_cap>no</init_cap>
+        <mask_xml>none</mask_xml>
+        <digits>none</digits>
+        <remove_special_characters>none</remove_special_characters>
+        <padding_type>none</padding_type>
+      </field>
+      <field>
+        <in_stream_name>Desc</in_stream_name>
+        <out_stream_name />
+        <trim_type>both</trim_type>
+        <lower_upper>none</lower_upper>
+        <init_cap>no</init_cap>
+        <mask_xml>none</mask_xml>
+        <digits>none</digits>
+        <remove_special_characters>none</remove_special_characters>
+        <padding_type>none</padding_type>
+      </field>
+      <field>
+        <in_stream_name>Salair_Moyen</in_stream_name>
+        <out_stream_name />
+        <trim_type>both</trim_type>
+        <lower_upper>none</lower_upper>
+        <init_cap>no</init_cap>
+        <mask_xml>none</mask_xml>
+        <digits>none</digits>
+        <remove_special_characters>none</remove_special_characters>
+        <padding_type>none</padding_type>
+      </field>
+      <field>
+        <in_stream_name>Salaire_Min</in_stream_name>
+        <out_stream_name />
+        <trim_type>both</trim_type>
+        <lower_upper>none</lower_upper>
+        <init_cap>no</init_cap>
+        <mask_xml>none</mask_xml>
+        <digits>none</digits>
+        <remove_special_characters>none</remove_special_characters>
+        <padding_type>none</padding_type>
+      </field>
+      <field>
+        <in_stream_name>Salaire_Max</in_stream_name>
+        <out_stream_name />
+        <trim_type>both</trim_type>
+        <lower_upper>none</lower_upper>
+        <init_cap>no</init_cap>
+        <mask_xml>none</mask_xml>
+        <digits>none</digits>
+        <remove_special_characters>none</remove_special_characters>
+        <padding_type>none</padding_type>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>690</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>ReplaceString</type>
+    <name>Homogeneite - espaces multiples</name>
+    <fields>
+      <field>
+        <in_stream_name>ID_CSP</in_stream_name>
+        <out_stream_name />
+        <use_regex>Y</use_regex>
+        <replace_string>\s+</replace_string>
+        <replace_by_string> </replace_by_string>
+        <set_empty_string>N</set_empty_string>
+        <whole_word>N</whole_word>
+        <case_sensitive>Y</case_sensitive>
+        <is_unicode>Y</is_unicode>
+      </field>
+      <field>
+        <in_stream_name>Desc</in_stream_name>
+        <out_stream_name />
+        <use_regex>Y</use_regex>
+        <replace_string>\s+</replace_string>
+        <replace_by_string> </replace_by_string>
+        <set_empty_string>N</set_empty_string>
+        <whole_word>N</whole_word>
+        <case_sensitive>Y</case_sensitive>
+        <is_unicode>Y</is_unicode>
+      </field>
+      <field>
+        <in_stream_name>Salair_Moyen</in_stream_name>
+        <out_stream_name />
+        <use_regex>Y</use_regex>
+        <replace_string>\s+</replace_string>
+        <replace_by_string> </replace_by_string>
+        <set_empty_string>N</set_empty_string>
+        <whole_word>N</whole_word>
+        <case_sensitive>Y</case_sensitive>
+        <is_unicode>Y</is_unicode>
+      </field>
+      <field>
+        <in_stream_name>Salaire_Min</in_stream_name>
+        <out_stream_name />
+        <use_regex>Y</use_regex>
+        <replace_string>\s+</replace_string>
+        <replace_by_string> </replace_by_string>
+        <set_empty_string>N</set_empty_string>
+        <whole_word>N</whole_word>
+        <case_sensitive>Y</case_sensitive>
+        <is_unicode>Y</is_unicode>
+      </field>
+      <field>
+        <in_stream_name>Salaire_Max</in_stream_name>
+        <out_stream_name />
+        <use_regex>Y</use_regex>
+        <replace_string>\s+</replace_string>
+        <replace_by_string> </replace_by_string>
+        <set_empty_string>N</set_empty_string>
+        <whole_word>N</whole_word>
+        <case_sensitive>Y</case_sensitive>
+        <is_unicode>Y</is_unicode>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>980</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>ReplaceString</type>
+    <name>Conformite - identifiants sans suffixe decimal</name>
+    <fields>
+      <field>
+        <in_stream_name>ID_CSP</in_stream_name>
+        <out_stream_name />
+        <use_regex>Y</use_regex>
+        <replace_string>^([0-9]+)\.0+$</replace_string>
+        <replace_by_string>$1</replace_by_string>
+        <set_empty_string>N</set_empty_string>
+        <whole_word>N</whole_word>
+        <case_sensitive>Y</case_sensitive>
+        <is_unicode>Y</is_unicode>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1270</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>ReplaceString</type>
+    <name>Conformite - retirer espaces des montants</name>
+    <fields>
+      <field>
+        <in_stream_name>Salair_Moyen</in_stream_name>
+        <out_stream_name />
+        <use_regex>N</use_regex>
+        <replace_string> </replace_string>
+        <replace_by_string />
+        <set_empty_string>Y</set_empty_string>
+        <whole_word>N</whole_word>
+        <case_sensitive>Y</case_sensitive>
+        <is_unicode>Y</is_unicode>
+      </field>
+      <field>
+        <in_stream_name>Salaire_Min</in_stream_name>
+        <out_stream_name />
+        <use_regex>N</use_regex>
+        <replace_string> </replace_string>
+        <replace_by_string />
+        <set_empty_string>Y</set_empty_string>
+        <whole_word>N</whole_word>
+        <case_sensitive>Y</case_sensitive>
+        <is_unicode>Y</is_unicode>
+      </field>
+      <field>
+        <in_stream_name>Salaire_Max</in_stream_name>
+        <out_stream_name />
+        <use_regex>N</use_regex>
+        <replace_string> </replace_string>
+        <replace_by_string />
+        <set_empty_string>Y</set_empty_string>
+        <whole_word>N</whole_word>
+        <case_sensitive>Y</case_sensitive>
+        <is_unicode>Y</is_unicode>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1560</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>ReplaceString</type>
+    <name>Conformite - decimal des montants</name>
+    <fields>
+      <field>
+        <in_stream_name>Salair_Moyen</in_stream_name>
+        <out_stream_name />
+        <use_regex>N</use_regex>
+        <replace_string>,</replace_string>
+        <replace_by_string>.</replace_by_string>
+        <set_empty_string>N</set_empty_string>
+        <whole_word>N</whole_word>
+        <case_sensitive>Y</case_sensitive>
+        <is_unicode>Y</is_unicode>
+      </field>
+      <field>
+        <in_stream_name>Salaire_Min</in_stream_name>
+        <out_stream_name />
+        <use_regex>N</use_regex>
+        <replace_string>,</replace_string>
+        <replace_by_string>.</replace_by_string>
+        <set_empty_string>N</set_empty_string>
+        <whole_word>N</whole_word>
+        <case_sensitive>Y</case_sensitive>
+        <is_unicode>Y</is_unicode>
+      </field>
+      <field>
+        <in_stream_name>Salaire_Max</in_stream_name>
+        <out_stream_name />
+        <use_regex>N</use_regex>
+        <replace_string>,</replace_string>
+        <replace_by_string>.</replace_by_string>
+        <set_empty_string>N</set_empty_string>
+        <whole_word>N</whole_word>
+        <case_sensitive>Y</case_sensitive>
+        <is_unicode>Y</is_unicode>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1850</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>SelectValues</type>
+    <name>Conformite - montants numeriques annuels</name>
+    <fields>
+      <select_unspecified>Y</select_unspecified>
+      <meta>
+        <name>Salair_Moyen</name>
+        <rename>Salair_Moyen</rename>
+        <type>Number</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <storage_type />
+        <conversion_mask />
+        <date_format_lenient>N</date_format_lenient>
+        <lenient_string_to_number>N</lenient_string_to_number>
+        <decimal_symbol>.</decimal_symbol>
+        <grouping_symbol />
+      </meta>
+      <meta>
+        <name>Salaire_Min</name>
+        <rename>Salaire_Min</rename>
+        <type>Number</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <storage_type />
+        <conversion_mask />
+        <date_format_lenient>N</date_format_lenient>
+        <lenient_string_to_number>N</lenient_string_to_number>
+        <decimal_symbol>.</decimal_symbol>
+        <grouping_symbol />
+      </meta>
+      <meta>
+        <name>Salaire_Max</name>
+        <rename>Salaire_Max</rename>
+        <type>Number</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <storage_type />
+        <conversion_mask />
+        <date_format_lenient>N</date_format_lenient>
+        <lenient_string_to_number>N</lenient_string_to_number>
+        <decimal_symbol>.</decimal_symbol>
+        <grouping_symbol />
+      </meta>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>2140</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>FilterRows</type>
+    <name>Completude - salaire moyen observe ?</name>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <operator>-</operator>
+        <leftvalue>Salair_Moyen</leftvalue>
+        <function>IS NOT NULL</function>
+        <conditions />
+      </condition>
+    </compare>
+    <send_true_to>Oui - salaire observe</send_true_to>
+    <send_false_to>Non - salaire a estimer</send_false_to>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>2430</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Dummy</type>
+    <name>Oui - salaire observe</name>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>2720</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Dummy</type>
+    <name>Non - salaire a estimer</name>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>2720</xloc>
+      <yloc>581</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>FilterRows</type>
+    <name>Coherence - reference entre bornes ?</name>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <operator>-</operator>
+        <function>=</function>
+        <conditions>
+          <condition>
+            <negated>N</negated>
+            <operator>-</operator>
+            <leftvalue>Salaire_Min</leftvalue>
+            <function>&lt;=</function>
+            <rightvalue>Salair_Moyen</rightvalue>
+            <conditions />
+          </condition>
+          <condition>
+            <negated>N</negated>
+            <operator>AND</operator>
+            <leftvalue>Salair_Moyen</leftvalue>
+            <function>&lt;=</function>
+            <rightvalue>Salaire_Max</rightvalue>
+            <conditions />
+          </condition>
+        </conditions>
+      </condition>
+    </compare>
+    <send_true_to>Oui - reference valide</send_true_to>
+    <send_false_to>Non - reference incoherente</send_false_to>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3010</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Dummy</type>
+    <name>Oui - reference valide</name>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3300</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Dummy</type>
+    <name>Non - reference incoherente</name>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3300</xloc>
+      <yloc>581</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>TextFileOutput</type>
+    <name>Ecrire references exclues</name>
+    <compression>None</compression>
+    <create_parent_folder>Y</create_parent_folder>
+    <separator>;</separator>
+    <enclosure>"</enclosure>
+    <enclosure_forced>Y</enclosure_forced>
+    <enclosure_fix_disabled>N</enclosure_fix_disabled>
+    <header>Y</header>
+    <footer>N</footer>
+    <format>UNIX</format>
+    <encoding>UTF-8</encoding>
+    <fileNameInField>N</fileNameInField>
+    <ignore_fields>N</ignore_fields>
+    <file>
+      <name>${OUTPUT_DIR}/journaux/csp_references_incoherentes.csv</name>
+      <do_not_open_new_file_init>N</do_not_open_new_file_init>
+      <extension />
+      <append>N</append>
+      <split>N</split>
+      <haspartno>N</haspartno>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <SpecifyFormat>N</SpecifyFormat>
+      <add_to_result_filenames>Y</add_to_result_filenames>
+      <pad>N</pad>
+      <fast_dump>N</fast_dump>
+    </file>
+    <fields>
+      <field>
+        <name>ID_CSP</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Desc</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Salair_Moyen</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Salaire_Min</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Salaire_Max</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3590</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>MemoryGroupBy</type>
+    <name>Completude - moyenne des salaires observes valides</name>
+    <group />
+    <fields>
+      <field>
+        <aggregate>moyenne_reference</aggregate>
+        <subject>Salair_Moyen</subject>
+        <type>AVERAGE</type>
+        <valuefield />
+      </field>
+      <field>
+        <aggregate>nb_reference</aggregate>
+        <subject>ligne</subject>
+        <type>COUNT_ALL</type>
+        <valuefield />
+      </field>
+    </fields>
+    <give_back_row>N</give_back_row>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3590</xloc>
+      <yloc>581</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>TextFileOutput</type>
+    <name>Ecrire reference des cinq salaires</name>
+    <compression>None</compression>
+    <create_parent_folder>Y</create_parent_folder>
+    <separator>;</separator>
+    <enclosure>"</enclosure>
+    <enclosure_forced>Y</enclosure_forced>
+    <enclosure_fix_disabled>N</enclosure_fix_disabled>
+    <header>Y</header>
+    <footer>N</footer>
+    <format>UNIX</format>
+    <encoding>UTF-8</encoding>
+    <fileNameInField>N</fileNameInField>
+    <ignore_fields>N</ignore_fields>
+    <file>
+      <name>${OUTPUT_DIR}/journaux/csp_moyenne.csv</name>
+      <do_not_open_new_file_init>N</do_not_open_new_file_init>
+      <extension />
+      <append>N</append>
+      <split>N</split>
+      <haspartno>N</haspartno>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <SpecifyFormat>N</SpecifyFormat>
+      <add_to_result_filenames>Y</add_to_result_filenames>
+      <pad>N</pad>
+      <fast_dump>N</fast_dump>
+    </file>
+    <fields>
+      <field>
+        <name>moyenne_reference</name>
+        <type>Number</type>
+        <format>0.###############</format>
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>nb_reference</name>
+        <type>Integer</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3880</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>JoinRows</type>
+    <name>Completude - joindre salaire moyen de reference</name>
+    <directory>${java.io.tmpdir}</directory>
+    <prefix>qdd-counts</prefix>
+    <cache_size>500</cache_size>
+    <main>Conformite - montants numeriques annuels</main>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <operator>-</operator>
+        <leftvalue />
+        <function>=</function>
+        <rightvalue />
+        <conditions />
+      </condition>
+    </compare>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3880</xloc>
+      <yloc>581</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Completude - remplir salaire manquant</name>
+    <formulas>
+      <formula>
+        <field_name>Salair_Moyen</field_name>
+        <formula>IF(ISBLANK([Salair_Moyen]),[moyenne_reference],[Salair_Moyen])</formula>
+        <value_type>1</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field>Salair_Moyen</replace_field>
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>4170</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>FilterRows</type>
+    <name>Coherence - verifier min moyen max apres estimation ?</name>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <operator>-</operator>
+        <function>=</function>
+        <conditions>
+          <condition>
+            <negated>N</negated>
+            <operator>-</operator>
+            <leftvalue>Salaire_Min</leftvalue>
+            <function>&lt;=</function>
+            <rightvalue>Salair_Moyen</rightvalue>
+            <conditions />
+          </condition>
+          <condition>
+            <negated>N</negated>
+            <operator>AND</operator>
+            <leftvalue>Salair_Moyen</leftvalue>
+            <function>&lt;=</function>
+            <rightvalue>Salaire_Max</rightvalue>
+            <conditions />
+          </condition>
+        </conditions>
+      </condition>
+    </compare>
+    <send_true_to>Oui - a verifier</send_true_to>
+    <send_false_to>Non - sans ce probleme</send_false_to>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>4460</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Dummy</type>
+    <name>Oui - a verifier</name>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>4750</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Dummy</type>
+    <name>Non - sans ce probleme</name>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>4750</xloc>
+      <yloc>581</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>TextFileOutput</type>
+    <name>Ecrire csp_bornes_valides.csv</name>
+    <compression>None</compression>
+    <create_parent_folder>Y</create_parent_folder>
+    <separator>;</separator>
+    <enclosure>"</enclosure>
+    <enclosure_forced>Y</enclosure_forced>
+    <enclosure_fix_disabled>N</enclosure_fix_disabled>
+    <header>Y</header>
+    <footer>N</footer>
+    <format>UNIX</format>
+    <encoding>UTF-8</encoding>
+    <fileNameInField>N</fileNameInField>
+    <ignore_fields>N</ignore_fields>
+    <file>
+      <name>${OUTPUT_DIR}/journaux/csp_bornes_valides.csv</name>
+      <do_not_open_new_file_init>N</do_not_open_new_file_init>
+      <extension />
+      <append>N</append>
+      <split>N</split>
+      <haspartno>N</haspartno>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <SpecifyFormat>N</SpecifyFormat>
+      <add_to_result_filenames>Y</add_to_result_filenames>
+      <pad>N</pad>
+      <fast_dump>N</fast_dump>
+    </file>
+    <fields>
+      <field>
+        <name>ID_CSP</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Desc</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Salair_Moyen</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Salaire_Min</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Salaire_Max</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>5040</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Journal - comparer avant et apres</name>
+    <formulas>
+      <formula>
+        <field_name>table_source</field_name>
+        <formula>"CSP"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>identifiant</field_name>
+        <formula>[ID_CSP]</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>final_ID_CSP</field_name>
+        <formula>IF(ISBLANK([ID_CSP]),"",[ID_CSP]&amp;"")</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>final_Desc</field_name>
+        <formula>IF(ISBLANK([Desc]),"",[Desc]&amp;"")</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>final_Salair_Moyen</field_name>
+        <formula>IF(ISBLANK([Salair_Moyen]),"",[Salair_Moyen]&amp;"")</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>final_Salaire_Min</field_name>
+        <formula>IF(ISBLANK([Salaire_Min]),"",[Salaire_Min]&amp;"")</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>final_Salaire_Max</field_name>
+        <formula>IF(ISBLANK([Salaire_Max]),"",[Salaire_Max]&amp;"")</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>4460</xloc>
+      <yloc>581</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Normaliser</type>
+    <name>Journal - une correction par colonne</name>
+    <typefield>colonne</typefield>
+    <fields>
+      <field>
+        <name>original_ID_CSP</name>
+        <value>ID_CSP</value>
+        <norm>valeur_originale</norm>
+      </field>
+      <field>
+        <name>final_ID_CSP</name>
+        <value>ID_CSP</value>
+        <norm>valeur_finale</norm>
+      </field>
+      <field>
+        <name>original_Desc</name>
+        <value>Desc</value>
+        <norm>valeur_originale</norm>
+      </field>
+      <field>
+        <name>final_Desc</name>
+        <value>Desc</value>
+        <norm>valeur_finale</norm>
+      </field>
+      <field>
+        <name>original_Salair_Moyen</name>
+        <value>Salair_Moyen</value>
+        <norm>valeur_originale</norm>
+      </field>
+      <field>
+        <name>final_Salair_Moyen</name>
+        <value>Salair_Moyen</value>
+        <norm>valeur_finale</norm>
+      </field>
+      <field>
+        <name>original_Salaire_Min</name>
+        <value>Salaire_Min</value>
+        <norm>valeur_originale</norm>
+      </field>
+      <field>
+        <name>final_Salaire_Min</name>
+        <value>Salaire_Min</value>
+        <norm>valeur_finale</norm>
+      </field>
+      <field>
+        <name>original_Salaire_Max</name>
+        <value>Salaire_Max</value>
+        <norm>valeur_originale</norm>
+      </field>
+      <field>
+        <name>final_Salaire_Max</name>
+        <value>Salaire_Max</value>
+        <norm>valeur_finale</norm>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>4750</xloc>
+      <yloc>771</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>FilterRows</type>
+    <name>Journal - valeur modifiee ?</name>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <operator>-</operator>
+        <leftvalue>valeur_originale</leftvalue>
+        <function>&lt;&gt;</function>
+        <rightvalue>valeur_finale</rightvalue>
+        <conditions />
+      </condition>
+    </compare>
+    <send_true_to>Oui - correction</send_true_to>
+    <send_false_to>Non - inchangee</send_false_to>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>5040</xloc>
+      <yloc>581</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Dummy</type>
+    <name>Oui - correction</name>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>5330</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Dummy</type>
+    <name>Non - inchangee</name>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>5330</xloc>
+      <yloc>581</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Journal - facteur regle et statut</name>
+    <formulas>
+      <formula>
+        <field_name>facteur</field_name>
+        <formula>IF(AND([valeur_originale]="",OR([colonne]="NB_KW_Jour",[colonne]="Salair_Moyen")),"Completude",IF(OR([colonne]="Code_Postal",[colonne]="CSP",[colonne]="ID_CSP",[colonne]="ID_Adr",[colonne]="ID_Personne",[colonne]="Salaire_Min",[colonne]="Salaire_Max",[colonne]="Salair_Moyen"),"Conformite","Homogeneite"))</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>regle</field_name>
+        <formula>IF(AND([valeur_originale]="",OR([colonne]="NB_KW_Jour",[colonne]="Salair_Moyen")),"Moyenne calculee sur les observations valides du flux",IF([colonne]="Adresse","Ville numero avec suffixe conserve et voie sans type initial",IF([colonne]="CSP","Codes S3, conserver les libelles inconnus",IF([colonne]="Code_Postal","Code postal texte corrige selon le perimetre","Normaliser format espaces casse ou identifiant"))))</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>statut</field_name>
+        <formula>IF(AND([valeur_originale]="",OR([colonne]="NB_KW_Jour",[colonne]="Salair_Moyen")),"estime","corrige")</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>5620</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>TextFileOutput</type>
+    <name>Ecrire journal corrections</name>
+    <compression>None</compression>
+    <create_parent_folder>Y</create_parent_folder>
+    <separator>;</separator>
+    <enclosure>"</enclosure>
+    <enclosure_forced>Y</enclosure_forced>
+    <enclosure_fix_disabled>N</enclosure_fix_disabled>
+    <header>Y</header>
+    <footer>N</footer>
+    <format>UNIX</format>
+    <encoding>UTF-8</encoding>
+    <fileNameInField>N</fileNameInField>
+    <ignore_fields>N</ignore_fields>
+    <file>
+      <name>${OUTPUT_DIR}/journaux/csp_corrections.csv</name>
+      <do_not_open_new_file_init>N</do_not_open_new_file_init>
+      <extension />
+      <append>N</append>
+      <split>N</split>
+      <haspartno>N</haspartno>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <SpecifyFormat>N</SpecifyFormat>
+      <add_to_result_filenames>Y</add_to_result_filenames>
+      <pad>N</pad>
+      <fast_dump>N</fast_dump>
+    </file>
+    <fields>
+      <field>
+        <name>table_source</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>identifiant</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>colonne</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>valeur_originale</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>valeur_finale</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>facteur</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>regle</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>statut</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>5910</xloc>
+      <yloc>391</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>TextFileOutput</type>
+    <name>Ecrire table amelioree</name>
+    <compression>None</compression>
+    <create_parent_folder>Y</create_parent_folder>
+    <separator>;</separator>
+    <enclosure>"</enclosure>
+    <enclosure_forced>Y</enclosure_forced>
+    <enclosure_fix_disabled>N</enclosure_fix_disabled>
+    <header>Y</header>
+    <footer>N</footer>
+    <format>UNIX</format>
+    <encoding>UTF-8</encoding>
+    <fileNameInField>N</fileNameInField>
+    <ignore_fields>N</ignore_fields>
+    <file>
+      <name>${OUTPUT_DIR}/csp.csv</name>
+      <do_not_open_new_file_init>N</do_not_open_new_file_init>
+      <extension />
+      <append>N</append>
+      <split>N</split>
+      <haspartno>N</haspartno>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <SpecifyFormat>N</SpecifyFormat>
+      <add_to_result_filenames>Y</add_to_result_filenames>
+      <pad>N</pad>
+      <fast_dump>N</fast_dump>
+    </file>
+    <fields>
+      <field>
+        <name>ID_CSP</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Desc</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Salaire_Moyen</name>
+        <type>Number</type>
+        <format>0.###############</format>
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Salaire_Min</name>
+        <type>Number</type>
+        <format>0.###############</format>
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Salaire_Max</name>
+        <type>Number</type>
+        <format>0.###############</format>
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>4460</xloc>
+      <yloc>771</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <order>
+    <hop>
+      <from>Lire CSP</from>
+      <to>Garder valeurs originales</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Garder valeurs originales</from>
+      <to>Homogeneite - espaces exterieurs</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Homogeneite - espaces exterieurs</from>
+      <to>Homogeneite - espaces multiples</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Homogeneite - espaces multiples</from>
+      <to>Conformite - identifiants sans suffixe decimal</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Conformite - identifiants sans suffixe decimal</from>
+      <to>Conformite - retirer espaces des montants</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Conformite - retirer espaces des montants</from>
+      <to>Conformite - decimal des montants</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Conformite - decimal des montants</from>
+      <to>Conformite - montants numeriques annuels</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Conformite - montants numeriques annuels</from>
+      <to>Completude - salaire moyen observe ?</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Completude - salaire moyen observe ?</from>
+      <to>Oui - salaire observe</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Completude - salaire moyen observe ?</from>
+      <to>Non - salaire a estimer</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Oui - salaire observe</from>
+      <to>Coherence - reference entre bornes ?</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Coherence - reference entre bornes ?</from>
+      <to>Oui - reference valide</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Coherence - reference entre bornes ?</from>
+      <to>Non - reference incoherente</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Non - reference incoherente</from>
+      <to>Ecrire references exclues</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Oui - reference valide</from>
+      <to>Completude - moyenne des salaires observes valides</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Completude - moyenne des salaires observes valides</from>
+      <to>Ecrire reference des cinq salaires</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Conformite - montants numeriques annuels</from>
+      <to>Completude - joindre salaire moyen de reference</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Completude - moyenne des salaires observes valides</from>
+      <to>Completude - joindre salaire moyen de reference</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Completude - joindre salaire moyen de reference</from>
+      <to>Completude - remplir salaire manquant</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Completude - remplir salaire manquant</from>
+      <to>Coherence - verifier min moyen max apres estimation ?</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Coherence - verifier min moyen max apres estimation ?</from>
+      <to>Oui - a verifier</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Coherence - verifier min moyen max apres estimation ?</from>
+      <to>Non - sans ce probleme</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Oui - a verifier</from>
+      <to>Ecrire csp_bornes_valides.csv</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Completude - remplir salaire manquant</from>
+      <to>Journal - comparer avant et apres</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Journal - comparer avant et apres</from>
+      <to>Journal - une correction par colonne</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Journal - une correction par colonne</from>
+      <to>Journal - valeur modifiee ?</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Journal - valeur modifiee ?</from>
+      <to>Oui - correction</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Journal - valeur modifiee ?</from>
+      <to>Non - inchangee</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Oui - correction</from>
+      <to>Journal - facteur regle et statut</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Journal - facteur regle et statut</from>
+      <to>Ecrire journal corrections</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Completude - remplir salaire manquant</from>
+      <to>Sortie - noms de colonnes du projet</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Sortie - noms de colonnes du projet</from>
+      <to>Ecrire table amelioree</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <notepads>
+    <notepad>
+      <note>CSP - ÉTAPES ET RAISONS
+Source : feuille CSP de Données.ods. Les salaires sont annuels; le nom Salair_Moyen'est conserve.
+1. Garder les valeurs originales. Enlever les espaces dans les montants : 16 800 devient 16800.
+2. Convertir les trois salaires en nombres pour pouvoir comparer et calculer.
+3. Pour les lignes observees, verifier Salaire_Min &lt;= Salair_Moyen &lt;= Salaire_Max.
+   Écarter les références incoherentes du calcul de la moyenne et les signaler.
+4. Calculer la moyenne non pondérée des cinq salaires moyens observes coherents : 28718 euros/an.
+5. Remplir le salaire moyen vide avec cette moyenne. Il s agit d'une estimation choisie par le groupe.
+6. Contrôler les bornes après remplissage. Pour la source actuelle : 16830 &lt;= 28718 &lt;= 36060.
+   Ce contrôle ne prouve pas que 28718 est le vrai salaire moyen des ouvriers.
+7. Écrire les six catégories améliorées et le journal. Aucune catégorie n'est supprimée dans la source actuelle.
+Origine : regle de cohérence entre colonnes et methode de remplissage du rapport.
+Sortie du projet : adapter seulement les noms Prénom -&gt; Prenom ou Salair_Moyen -&gt; Salaire_Moyen.
+Les journaux conservent les noms des colonnes de la source ODS.</note>
+      <markdown>N</markdown>
+      <notetype>GENERAL</notetype>
+      <fontname>Arial</fontname>
+      <fontsize>12</fontsize>
+      <fontbold>N</fontbold>
+      <fontitalic>N</fontitalic>
+      <fontcolorred>25</fontcolorred>
+      <fontcolorgreen>25</fontcolorgreen>
+      <fontcolorblue>25</fontcolorblue>
+      <backgroundcolorred>255</backgroundcolorred>
+      <backgroundcolorgreen>255</backgroundcolorgreen>
+      <backgroundcolorblue>255</backgroundcolorblue>
+      <bordercolorred>190</bordercolorred>
+      <bordercolorgreen>190</bordercolorgreen>
+      <bordercolorblue>190</bordercolorblue>
+      <xloc>35</xloc>
+      <yloc>25</yloc>
+      <width>1180</width>
+      <height>296</height>
+    </notepad>
+  </notepads>
+  <attributes />
+  <transform_error_handling />
+  <transform>
+    <name>Sortie - noms de colonnes du projet</name>
+    <type>SelectValues</type>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>4460</xloc>
+      <yloc>971</yloc>
+    </GUI>
+    <fields>
+      <field>
+        <name>ID_CSP</name>
+        <rename>ID_CSP</rename>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>Desc</name>
+        <rename>Desc</rename>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>Salair_Moyen</name>
+        <rename>Salaire_Moyen</rename>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>Salaire_Min</name>
+        <rename>Salaire_Min</rename>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>Salaire_Max</name>
+        <rename>Salaire_Max</rename>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <select_unspecified>N</select_unspecified>
+    </fields>
+  </transform>
+</pipeline>

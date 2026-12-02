@@ -1,0 +1,12 @@
+ID;Facteur;Source;Objet;Regle;Nb_OK;Nb_Total;Score;Detail;Phase;ID_Lancement;ID_Execution;Date_Heure;Pipeline;Version_Donnees
+M15;Conformité;S1 Paris;Consommation.Code_Postal;750 + 2 chiffres;12;13;0.923;;avant;ffa38658-4881-4768-8540-8b9bc9d13aa5;26b047cd-92e8-4ea5-a778-5c4294d0c4a2;2026-12-02T12:04:22.301275Z;Evaluation_Conformite;sources
+M17;Conformité;S1 Paris;Population.CSP;code de 1 à 6 (S3);0;12;0.000;;avant;ffa38658-4881-4768-8540-8b9bc9d13aa5;26b047cd-92e8-4ea5-a778-5c4294d0c4a2;2026-12-02T12:04:22.301275Z;Evaluation_Conformite;sources
+M18;Conformité;S2 Evry;Population.CSP;code de 1 à 6 (S3);12;12;1.000;;avant;ffa38658-4881-4768-8540-8b9bc9d13aa5;26b047cd-92e8-4ea5-a778-5c4294d0c4a2;2026-12-02T12:04:22.301275Z;Evaluation_Conformite;sources
+M19;Conformité;S1 Paris;Population.Adresse;ville, (code postal,) numéro voie;12;12;1.000;;avant;ffa38658-4881-4768-8540-8b9bc9d13aa5;26b047cd-92e8-4ea5-a778-5c4294d0c4a2;2026-12-02T12:04:22.301275Z;Evaluation_Conformite;sources
+M20;Conformité;S2 Evry;Population.Adresse;ville, (code postal,) numéro voie;8;8;1.000;;avant;ffa38658-4881-4768-8540-8b9bc9d13aa5;26b047cd-92e8-4ea5-a778-5c4294d0c4a2;2026-12-02T12:04:22.301275Z;Evaluation_Conformite;sources
+M21;Conformité;S4 IRIS;IRIS.ID_Ville;Paris ou Evry-Courcouronnes;13;13;1.000;;avant;ffa38658-4881-4768-8540-8b9bc9d13aa5;26b047cd-92e8-4ea5-a778-5c4294d0c4a2;2026-12-02T12:04:22.301275Z;Evaluation_Conformite;sources
+M22;Conformité;S4 IRIS;IRIS.ID_Rue;majuscules, sans type de voie;9;13;0.692;;avant;ffa38658-4881-4768-8540-8b9bc9d13aa5;26b047cd-92e8-4ea5-a778-5c4294d0c4a2;2026-12-02T12:04:22.301275Z;Evaluation_Conformite;sources
+M23;Conformité;S1 Paris;Consommation.Nom_Rue;majuscules, sans type de voie;13;13;1.000;;avant;ffa38658-4881-4768-8540-8b9bc9d13aa5;26b047cd-92e8-4ea5-a778-5c4294d0c4a2;2026-12-02T12:04:22.301275Z;Evaluation_Conformite;sources
+M24;Conformité;S2 Evry;Consommation.Nom_Rue;majuscules, sans type de voie;0;12;0.000;;avant;ffa38658-4881-4768-8540-8b9bc9d13aa5;26b047cd-92e8-4ea5-a778-5c4294d0c4a2;2026-12-02T12:04:22.301275Z;Evaluation_Conformite;sources
+M16;Conformité;S2 Evry;Consommation.Code_Postal;91 + 3 chiffres;9;12;0.750;;avant;ffa38658-4881-4768-8540-8b9bc9d13aa5;26b047cd-92e8-4ea5-a778-5c4294d0c4a2;2026-12-02T12:04:22.301275Z;Evaluation_Conformite;sources
+M25;Conformité;S3 CSP;CSP.Salaire_Min, Salaire_Max;uniquement des chiffres;0;6;0.000;;avant;ffa38658-4881-4768-8540-8b9bc9d13aa5;26b047cd-92e8-4ea5-a778-5c4294d0c4a2;2026-12-02T12:04:22.301275Z;Evaluation_Conformite;sources

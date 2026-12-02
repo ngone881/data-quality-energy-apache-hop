@@ -1,0 +1,3 @@
+ID;Facteur;Source;Objet;Regle;Nb_OK;Nb_Total;Score;Detail;Phase;ID_Lancement;ID_Execution;Date_Heure;Pipeline;Version_Donnees
+M36;Homogénéité;S1 / S2;Consommation.NB_KW_Jour;rapport des médianes entre 0,1 et 10;1;1;1.000;"médiane S1 = 14 ; médiane S2 = 9.616 ; rapport = 1.46";apres;ffa38658-4881-4768-8540-8b9bc9d13aa5;dbd07462-8ca1-4629-bbad-7d01272dbbcd;2026-12-02T12:04:30.984436Z;Evaluation_Homogeneite;ameliore
+M37;Homogénéité;S1 / S2;Population.Adresse;même structure d'adresse dans les deux sources;1;1;1.000;"adresses avec code postal : S1 = 0/12 ; S2 = 0/8";apres;ffa38658-4881-4768-8540-8b9bc9d13aa5;dbd07462-8ca1-4629-bbad-7d01272dbbcd;2026-12-02T12:04:30.984436Z;Evaluation_Homogeneite;ameliore

@@ -1,0 +1,97 @@
+ID;Facteur;Source;Objet;Regle;Nb_OK;Nb_Total;Score;Detail;Phase
+M10;Complétude;S2 Evry;Consommation.Nom_Rue;valeur non vide;12;12;1.000;;avant
+M11;Complétude;S1 Paris;Consommation.NB_KW_Jour;valeur non vide;13;13;1.000;;avant
+M12;Complétude;S2 Evry;Consommation.NB_KW_Jour;valeur non vide;7;12;0.583;;avant
+M13;Complétude;S3 CSP;CSP.Salaire_Moyen;valeur non vide;5;6;0.833;;avant
+M14;Complétude;S4 IRIS;IRIS.ID_Rue, ID_Ville, ID_IRIS;valeur non vide;13;13;1.000;;avant
+M01;Complétude;S1 Paris;Population.Adresse;valeur non vide;12;12;1.000;;avant
+M03;Complétude;S2 Evry;Population.Adresse;valeur non vide;8;12;0.667;;avant
+M04;Complétude;S2 Evry;Population.CSP;valeur non vide;12;12;1.000;;avant
+M05;Complétude;S1 Paris;Population.Nom, Prénom;valeur non vide;12;12;1.000;;avant
+M06;Complétude;S2 Evry;Population.Nom, Prénom;valeur non vide;12;12;1.000;;avant
+M07;Complétude;S1 Paris;Consommation.N;valeur non vide;13;13;1.000;;avant
+M08;Complétude;S1 Paris;Consommation.Nom_Rue;valeur non vide;13;13;1.000;;avant
+M09;Complétude;S2 Evry;Consommation.N;valeur non vide;12;12;1.000;;avant
+M02;Complétude;S1 Paris;Population.CSP;valeur non vide;12;12;1.000;;avant
+M15;Conformité;S1 Paris;Consommation.Code_Postal;750 + 2 chiffres;12;13;0.923;;avant
+M17;Conformité;S1 Paris;Population.CSP;code de 1 à 6 (S3);0;12;0.000;;avant
+M18;Conformité;S2 Evry;Population.CSP;code de 1 à 6 (S3);12;12;1.000;;avant
+M19;Conformité;S1 Paris;Population.Adresse;ville, (code postal,) numéro voie;12;12;1.000;;avant
+M20;Conformité;S2 Evry;Population.Adresse;ville, (code postal,) numéro voie;8;8;1.000;;avant
+M21;Conformité;S4 IRIS;IRIS.ID_Ville;Paris ou Evry-Courcouronnes;13;13;1.000;;avant
+M22;Conformité;S4 IRIS;IRIS.ID_Rue;majuscules, sans type de voie;9;13;0.692;;avant
+M23;Conformité;S1 Paris;Consommation.Nom_Rue;majuscules, sans type de voie;13;13;1.000;;avant
+M24;Conformité;S2 Evry;Consommation.Nom_Rue;majuscules, sans type de voie;0;12;0.000;;avant
+M25;Conformité;S3 CSP;CSP.Salaire_Min, Salaire_Max;uniquement des chiffres;0;6;0.000;;avant
+M16;Conformité;S2 Evry;Consommation.Code_Postal;91 + 3 chiffres;9;12;0.750;;avant
+M28;Unicité;S1 Paris;Consommation (N, Nom_Rue);clé N + Nom_Rue;13;13;1.000;;avant
+M29;Unicité;S2 Evry;Consommation (N, Nom_Rue);clé N + Nom_Rue;12;12;1.000;;avant
+M30;Unicité;S4 IRIS;IRIS (ID_Rue, ID_Ville);une rue dans un seul IRIS;12;13;0.923;;avant
+M26;Unicité;S1 Paris;Population (Nom, Prénom, Adresse avec ville);"Nom + Prénom + adresse avec ville ; adresse vide non fusionnée";12;12;1.000;;avant
+M27;Unicité;S2 Evry;Population (Nom, Prénom, Adresse avec ville);"Nom + Prénom + adresse avec ville ; adresse vide non fusionnée";12;12;1.000;;avant
+M31;Unicité;S1 ∪ S2;Population (Nom, Prénom, Adresse avec ville);"Nom + Prénom + adresse avec ville ; adresse vide non fusionnée";24;24;1.000;;avant
+M32;Diagnostic de rapprochement;S1 ∪ S2;Population (Nom, Prénom);Noms similaires à vérifier, aucune suppression automatique;18;24;0.750;;avant
+M34;Cohérence;S1 Paris;Population.Adresse;ville de l'adresse = Paris;12;12;1.000;;avant
+M35;Cohérence;S2 Evry;Population.Adresse;ville de l'adresse = Evry-Courcouronnes;8;8;1.000;;avant
+M33;Cohérence;S3 CSP;CSP.Salaire_Min, Salaire_Moyen, Salaire_Max;Salaire_Min ≤ Salaire_Moyen ≤ Salaire_Max;5;5;1.000;;avant
+M37;Homogénéité;S1 / S2;Population.Adresse;même structure d'adresse dans les deux sources;0;1;0.000;"adresses avec code postal : S1 = 0/12 ; S2 = 8/8";avant
+M36;Homogénéité;S1 / S2;Consommation.NB_KW_Jour;rapport des médianes entre 0,1 et 10;0;1;0.000;"médiane S1 = 14000.85 ; médiane S2 = 8.805 ; rapport = 1590.02";avant
+M39;Exactitude;S2 Evry;Consommation.NB_KW_Jour;"valeur dans (1 ; 50) kWh par jour";6;7;0.857;;avant
+M38;Exactitude;S1 Paris;Consommation.NB_KW_Jour;"valeur dans (1 ; 50) kWh par jour";0;13;0.000;;avant
+M40;Jointure;S1 Paris ⋉ S4;Consommation ⋉ IRIS;relevé rattaché à un IRIS;13;13;1.000;;avant
+M41;Jointure;S2 Evry ⋉ S4;Consommation ⋉ IRIS;relevé rattaché à un IRIS;0;12;0.000;;avant
+M42;Jointure;S1 Paris;Population ⋉ Consommation;personne reliée au relevé de son adresse;0;12;0.000;;avant
+M43;Jointure;S2 Evry;Population ⋉ Consommation;personne reliée au relevé de son adresse;0;12;0.000;;avant
+M45;Couverture;table cible;Consommation_IRIS_Paris;IRIS présents / IRIS de la ville dans S4;6;6;1.000;;avant
+M46;Couverture;table cible;Consommation_IRIS_Evry;IRIS présents / IRIS de la ville dans S4;0;6;0.000;;avant
+M47;Couverture;table cible;Consommation_CSP;CSP présentes / CSP de S3;0;6;0.000;;avant
+M48;Exactitude;tables cibles;Conso_moyenne_annuelle;"valeur dans (365 ; 18 250) kWh par an";0;6;0.000;;avant
+M44;Jointure;S1 ∪ S2 ⋉ S3;Population ⋉ CSP;personne reliée à une CSP;12;24;0.500;;avant
+M01;Complétude;S1 Paris;Population.Adresse;valeur non vide;12;12;1.000;;apres
+M03;Complétude;S2 Evry;Population.Adresse;valeur non vide;8;12;0.667;;apres
+M04;Complétude;S2 Evry;Population.CSP;valeur non vide;12;12;1.000;;apres
+M05;Complétude;S1 Paris;Population.Nom, Prénom;valeur non vide;12;12;1.000;;apres
+M06;Complétude;S2 Evry;Population.Nom, Prénom;valeur non vide;12;12;1.000;;apres
+M07;Complétude;S1 Paris;Consommation.N;valeur non vide;13;13;1.000;;apres
+M08;Complétude;S1 Paris;Consommation.Nom_Rue;valeur non vide;13;13;1.000;;apres
+M09;Complétude;S2 Evry;Consommation.N;valeur non vide;11;11;1.000;;apres
+M10;Complétude;S2 Evry;Consommation.Nom_Rue;valeur non vide;11;11;1.000;;apres
+M11;Complétude;S1 Paris;Consommation.NB_KW_Jour;valeur non vide;13;13;1.000;;apres
+M12;Complétude;S2 Evry;Consommation.NB_KW_Jour;valeur non vide;11;11;1.000;;apres
+M13;Complétude;S3 CSP;CSP.Salaire_Moyen;valeur non vide;6;6;1.000;;apres
+M14;Complétude;S4 IRIS;IRIS.ID_Rue, ID_Ville, ID_IRIS;valeur non vide;12;12;1.000;;apres
+M02;Complétude;S1 Paris;Population.CSP;valeur non vide;12;12;1.000;;apres
+M15;Conformité;S1 Paris;Consommation.Code_Postal;750 + 2 chiffres;13;13;1.000;;apres
+M17;Conformité;S1 Paris;Population.CSP;code de 1 à 6 (S3);10;12;0.833;;apres
+M18;Conformité;S2 Evry;Population.CSP;code de 1 à 6 (S3);12;12;1.000;;apres
+M19;Conformité;S1 Paris;Population.Adresse;ville, (code postal,) numéro voie;12;12;1.000;;apres
+M20;Conformité;S2 Evry;Population.Adresse;ville, (code postal,) numéro voie;8;8;1.000;;apres
+M21;Conformité;S4 IRIS;IRIS.ID_Ville;Paris ou Evry-Courcouronnes;12;12;1.000;;apres
+M22;Conformité;S4 IRIS;IRIS.ID_Rue;majuscules, sans type de voie;12;12;1.000;;apres
+M23;Conformité;S1 Paris;Consommation.Nom_Rue;majuscules, sans type de voie;13;13;1.000;;apres
+M24;Conformité;S2 Evry;Consommation.Nom_Rue;majuscules, sans type de voie;11;11;1.000;;apres
+M25;Conformité;S3 CSP;CSP.Salaire_Min, Salaire_Max;uniquement des chiffres;6;6;1.000;;apres
+M16;Conformité;S2 Evry;Consommation.Code_Postal;91 + 3 chiffres;11;11;1.000;;apres
+M29;Unicité;S2 Evry;Consommation (N, Nom_Rue);clé N + Nom_Rue;11;11;1.000;;apres
+M30;Unicité;S4 IRIS;IRIS (ID_Rue, ID_Ville);une rue dans un seul IRIS;12;12;1.000;;apres
+M26;Unicité;S1 Paris;Population (Nom, Prénom, Adresse avec ville);"Nom + Prénom + adresse avec ville ; adresse vide non fusionnée";12;12;1.000;;apres
+M28;Unicité;S1 Paris;Consommation (N, Nom_Rue);clé N + Nom_Rue;13;13;1.000;;apres
+M27;Unicité;S2 Evry;Population (Nom, Prénom, Adresse avec ville);"Nom + Prénom + adresse avec ville ; adresse vide non fusionnée";12;12;1.000;;apres
+M31;Unicité;S1 ∪ S2;Population (Nom, Prénom, Adresse avec ville);"Nom + Prénom + adresse avec ville ; adresse vide non fusionnée";24;24;1.000;;apres
+M32;Diagnostic de rapprochement;S1 ∪ S2;Population (Nom, Prénom);Noms similaires à vérifier, aucune suppression automatique;18;24;0.750;;apres
+M33;Cohérence;S3 CSP;CSP.Salaire_Min, Salaire_Moyen, Salaire_Max;Salaire_Min ≤ Salaire_Moyen ≤ Salaire_Max;6;6;1.000;;apres
+M34;Cohérence;S1 Paris;Population.Adresse;ville de l'adresse = Paris;12;12;1.000;;apres
+M35;Cohérence;S2 Evry;Population.Adresse;ville de l'adresse = Evry-Courcouronnes;8;8;1.000;;apres
+M36;Homogénéité;S1 / S2;Consommation.NB_KW_Jour;rapport des médianes entre 0,1 et 10;1;1;1.000;"médiane S1 = 14 ; médiane S2 = 9.616 ; rapport = 1.46";apres
+M37;Homogénéité;S1 / S2;Population.Adresse;même structure d'adresse dans les deux sources;1;1;1.000;"adresses avec code postal : S1 = 0/12 ; S2 = 0/8";apres
+M39;Exactitude;S2 Evry;Consommation.NB_KW_Jour;"valeur dans (1 ; 50) kWh par jour";11;11;1.000;;apres
+M38;Exactitude;S1 Paris;Consommation.NB_KW_Jour;"valeur dans (1 ; 50) kWh par jour";13;13;1.000;;apres
+M40;Jointure;S1 Paris ⋉ S4;Consommation ⋉ IRIS;relevé rattaché à un IRIS;13;13;1.000;;apres
+M42;Jointure;S1 Paris;Population ⋉ Consommation;personne reliée au relevé de son adresse;12;12;1.000;;apres
+M43;Jointure;S2 Evry;Population ⋉ Consommation;personne reliée au relevé de son adresse;6;12;0.500;;apres
+M45;Couverture;table cible;Consommation_IRIS_Paris;IRIS présents / IRIS de la ville dans S4;5;5;1.000;;apres
+M46;Couverture;table cible;Consommation_IRIS_Evry;IRIS présents / IRIS de la ville dans S4;5;5;1.000;;apres
+M47;Couverture;table cible;Consommation_CSP;CSP présentes / CSP de S3;6;6;1.000;;apres
+M41;Jointure;S2 Evry ⋉ S4;Consommation ⋉ IRIS;relevé rattaché à un IRIS;8;11;0.727;;apres
+M44;Jointure;S1 ∪ S2 ⋉ S3;Population ⋉ CSP;personne reliée à une CSP;22;24;0.917;;apres
+M48;Exactitude;tables cibles;Conso_moyenne_annuelle;"valeur dans (365 ; 18 250) kWh par an";16;16;1.000;;apres

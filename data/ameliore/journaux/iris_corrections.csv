@@ -1,0 +1,6 @@
+"table_source";"identifiant";"colonne";"valeur_originale";"valeur_finale";"facteur";"regle";"statut"
+"IRIS";"AGUADO";"ID_Rue";"aguado";"AGUADO";"Homogeneite";"Normaliser format espaces casse ou identifiant";"corrige"
+"IRIS";"GEORGE WASHINGTON";"ID_Rue";"George Washington";"GEORGE WASHINGTON";"Homogeneite";"Normaliser format espaces casse ou identifiant";"corrige"
+"IRIS";"GUTENBERG";"ID_Rue";"gutenberg";"GUTENBERG";"Homogeneite";"Normaliser format espaces casse ou identifiant";"corrige"
+"IRIS";"JACQUES PREVERT";"ID_Rue";"jacques prevert";"JACQUES PREVERT";"Homogeneite";"Normaliser format espaces casse ou identifiant";"corrige"
+"IRIS";"PABLO PICASSO";"ID_IRIS";"AGUADO";"Aguado";"Homogeneite";"Normaliser format espaces casse ou identifiant";"corrige"

@@ -1,0 +1,15 @@
+ID;Facteur;Source;Objet;Regle;Nb_OK;Nb_Total;Score;Detail;Phase;ID_Lancement;ID_Execution;Date_Heure;Pipeline;Version_Donnees
+M01;Complétude;S1 Paris;Population.Adresse;valeur non vide;12;12;1.000;;apres;ffa38658-4881-4768-8540-8b9bc9d13aa5;901eb694-afbf-4442-a682-64bc1d629d30;2026-12-02T12:04:29.776703Z;Evaluation_Completude;ameliore
+M03;Complétude;S2 Evry;Population.Adresse;valeur non vide;8;12;0.667;;apres;ffa38658-4881-4768-8540-8b9bc9d13aa5;901eb694-afbf-4442-a682-64bc1d629d30;2026-12-02T12:04:29.776703Z;Evaluation_Completude;ameliore
+M04;Complétude;S2 Evry;Population.CSP;valeur non vide;12;12;1.000;;apres;ffa38658-4881-4768-8540-8b9bc9d13aa5;901eb694-afbf-4442-a682-64bc1d629d30;2026-12-02T12:04:29.776703Z;Evaluation_Completude;ameliore
+M05;Complétude;S1 Paris;Population.Nom, Prénom;valeur non vide;12;12;1.000;;apres;ffa38658-4881-4768-8540-8b9bc9d13aa5;901eb694-afbf-4442-a682-64bc1d629d30;2026-12-02T12:04:29.776703Z;Evaluation_Completude;ameliore
+M06;Complétude;S2 Evry;Population.Nom, Prénom;valeur non vide;12;12;1.000;;apres;ffa38658-4881-4768-8540-8b9bc9d13aa5;901eb694-afbf-4442-a682-64bc1d629d30;2026-12-02T12:04:29.776703Z;Evaluation_Completude;ameliore
+M07;Complétude;S1 Paris;Consommation.N;valeur non vide;13;13;1.000;;apres;ffa38658-4881-4768-8540-8b9bc9d13aa5;901eb694-afbf-4442-a682-64bc1d629d30;2026-12-02T12:04:29.776703Z;Evaluation_Completude;ameliore
+M08;Complétude;S1 Paris;Consommation.Nom_Rue;valeur non vide;13;13;1.000;;apres;ffa38658-4881-4768-8540-8b9bc9d13aa5;901eb694-afbf-4442-a682-64bc1d629d30;2026-12-02T12:04:29.776703Z;Evaluation_Completude;ameliore
+M09;Complétude;S2 Evry;Consommation.N;valeur non vide;11;11;1.000;;apres;ffa38658-4881-4768-8540-8b9bc9d13aa5;901eb694-afbf-4442-a682-64bc1d629d30;2026-12-02T12:04:29.776703Z;Evaluation_Completude;ameliore
+M10;Complétude;S2 Evry;Consommation.Nom_Rue;valeur non vide;11;11;1.000;;apres;ffa38658-4881-4768-8540-8b9bc9d13aa5;901eb694-afbf-4442-a682-64bc1d629d30;2026-12-02T12:04:29.776703Z;Evaluation_Completude;ameliore
+M11;Complétude;S1 Paris;Consommation.NB_KW_Jour;valeur non vide;13;13;1.000;;apres;ffa38658-4881-4768-8540-8b9bc9d13aa5;901eb694-afbf-4442-a682-64bc1d629d30;2026-12-02T12:04:29.776703Z;Evaluation_Completude;ameliore
+M12;Complétude;S2 Evry;Consommation.NB_KW_Jour;valeur non vide;11;11;1.000;;apres;ffa38658-4881-4768-8540-8b9bc9d13aa5;901eb694-afbf-4442-a682-64bc1d629d30;2026-12-02T12:04:29.776703Z;Evaluation_Completude;ameliore
+M13;Complétude;S3 CSP;CSP.Salaire_Moyen;valeur non vide;6;6;1.000;;apres;ffa38658-4881-4768-8540-8b9bc9d13aa5;901eb694-afbf-4442-a682-64bc1d629d30;2026-12-02T12:04:29.776703Z;Evaluation_Completude;ameliore
+M14;Complétude;S4 IRIS;IRIS.ID_Rue, ID_Ville, ID_IRIS;valeur non vide;12;12;1.000;;apres;ffa38658-4881-4768-8540-8b9bc9d13aa5;901eb694-afbf-4442-a682-64bc1d629d30;2026-12-02T12:04:29.776703Z;Evaluation_Completude;ameliore
+M02;Complétude;S1 Paris;Population.CSP;valeur non vide;12;12;1.000;;apres;ffa38658-4881-4768-8540-8b9bc9d13aa5;901eb694-afbf-4442-a682-64bc1d629d30;2026-12-02T12:04:29.776703Z;Evaluation_Completude;ameliore

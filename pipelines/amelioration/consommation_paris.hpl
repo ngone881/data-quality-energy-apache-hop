@@ -1,0 +1,1371 @@
+<?xml version='1.0' encoding='utf-8'?>
+<pipeline>
+  <info>
+    <capture_transform_performance>N</capture_transform_performance>
+    <transform_performance_capturing_delay>1000</transform_performance_capturing_delay>
+    <transform_performance_capturing_size_limit>100</transform_performance_capturing_size_limit>
+    <pipeline_type>Normal</pipeline_type>
+    <pipeline_status>0</pipeline_status>
+    <parameters>
+      <parameter>
+        <name>OUTPUT_DIR</name>
+        <default_value>${PROJECT_HOME}/data/ameliore</default_value>
+      </parameter>
+      <parameter>
+        <name>SOURCE_ODS</name>
+        <default_value>${PROJECT_HOME}/data/sources/Données.ods</default_value>
+      </parameter>
+      <parameter>
+        <name>PARIS_UNIT_FACTOR</name>
+        <default_value>0.001</default_value>
+      </parameter>
+    </parameters>
+    <name>ameliorer_consommation_paris</name>
+    <name_sync_with_filename>N</name_sync_with_filename>
+    <created_user>-</created_user>
+    <modified_user>-</modified_user>
+    <created_date>2026/11/29 05:11:11.610</created_date>
+    <modified_date>2026/11/29 05:11:11.610</modified_date>
+  </info>
+  <transform>
+    <type>ExcelInput</type>
+    <name>Lire Consommation_Paris</name>
+    <file>
+      <name>${SOURCE_ODS}</name>
+      <file_required>Y</file_required>
+      <include_subfolders>N</include_subfolders>
+    </file>
+    <sheets>
+      <sheet>
+        <name>Consommation_Paris</name>
+        <startrow>0</startrow>
+        <startcol>0</startcol>
+        <is_regex>N</is_regex>
+      </sheet>
+    </sheets>
+    <sheetfield>table</sheetfield>
+    <header>Y</header>
+    <ignore_fields>N</ignore_fields>
+    <stoponempty>N</stoponempty>
+    <noempty>Y</noempty>
+    <sheetrownumfield>ligne</sheetrownumfield>
+    <limit>0</limit>
+    <fields>
+      <field>
+        <name>ID_Adr</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>N</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>Nom_Rue</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>Code_Postal</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>NB_KW_Jour</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+    </fields>
+    <strict_types>N</strict_types>
+    <error_ignored>N</error_ignored>
+    <error_line_skipped>N</error_line_skipped>
+    <accept_filenames>N</accept_filenames>
+    <add_to_result_filenames>N</add_to_result_filenames>
+    <spreadsheet_type>ODS</spreadsheet_type>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>110</xloc>
+      <yloc>369</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Garder valeurs originales</name>
+    <formulas>
+      <formula>
+        <field_name>original_ID_Adr</field_name>
+        <formula>IF(ISBLANK([ID_Adr]),"",[ID_Adr])</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>original_N</field_name>
+        <formula>IF(ISBLANK([N]),"",[N])</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>original_Nom_Rue</field_name>
+        <formula>IF(ISBLANK([Nom_Rue]),"",[Nom_Rue])</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>original_Code_Postal</field_name>
+        <formula>IF(ISBLANK([Code_Postal]),"",[Code_Postal])</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>original_NB_KW_Jour</field_name>
+        <formula>IF(ISBLANK([NB_KW_Jour]),"",[NB_KW_Jour])</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>400</xloc>
+      <yloc>369</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>StringOperations</type>
+    <name>Homogeneite - espaces exterieurs</name>
+    <fields>
+      <field>
+        <in_stream_name>ID_Adr</in_stream_name>
+        <out_stream_name />
+        <trim_type>both</trim_type>
+        <lower_upper>none</lower_upper>
+        <init_cap>no</init_cap>
+        <mask_xml>none</mask_xml>
+        <digits>none</digits>
+        <remove_special_characters>none</remove_special_characters>
+        <padding_type>none</padding_type>
+      </field>
+      <field>
+        <in_stream_name>N</in_stream_name>
+        <out_stream_name />
+        <trim_type>both</trim_type>
+        <lower_upper>none</lower_upper>
+        <init_cap>no</init_cap>
+        <mask_xml>none</mask_xml>
+        <digits>none</digits>
+        <remove_special_characters>none</remove_special_characters>
+        <padding_type>none</padding_type>
+      </field>
+      <field>
+        <in_stream_name>Nom_Rue</in_stream_name>
+        <out_stream_name />
+        <trim_type>both</trim_type>
+        <lower_upper>none</lower_upper>
+        <init_cap>no</init_cap>
+        <mask_xml>none</mask_xml>
+        <digits>none</digits>
+        <remove_special_characters>none</remove_special_characters>
+        <padding_type>none</padding_type>
+      </field>
+      <field>
+        <in_stream_name>Code_Postal</in_stream_name>
+        <out_stream_name />
+        <trim_type>both</trim_type>
+        <lower_upper>none</lower_upper>
+        <init_cap>no</init_cap>
+        <mask_xml>none</mask_xml>
+        <digits>none</digits>
+        <remove_special_characters>none</remove_special_characters>
+        <padding_type>none</padding_type>
+      </field>
+      <field>
+        <in_stream_name>NB_KW_Jour</in_stream_name>
+        <out_stream_name />
+        <trim_type>both</trim_type>
+        <lower_upper>none</lower_upper>
+        <init_cap>no</init_cap>
+        <mask_xml>none</mask_xml>
+        <digits>none</digits>
+        <remove_special_characters>none</remove_special_characters>
+        <padding_type>none</padding_type>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>690</xloc>
+      <yloc>369</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>ReplaceString</type>
+    <name>Homogeneite - espaces multiples</name>
+    <fields>
+      <field>
+        <in_stream_name>ID_Adr</in_stream_name>
+        <out_stream_name />
+        <use_regex>Y</use_regex>
+        <replace_string>\s+</replace_string>
+        <replace_by_string> </replace_by_string>
+        <set_empty_string>N</set_empty_string>
+        <whole_word>N</whole_word>
+        <case_sensitive>Y</case_sensitive>
+        <is_unicode>Y</is_unicode>
+      </field>
+      <field>
+        <in_stream_name>N</in_stream_name>
+        <out_stream_name />
+        <use_regex>Y</use_regex>
+        <replace_string>\s+</replace_string>
+        <replace_by_string> </replace_by_string>
+        <set_empty_string>N</set_empty_string>
+        <whole_word>N</whole_word>
+        <case_sensitive>Y</case_sensitive>
+        <is_unicode>Y</is_unicode>
+      </field>
+      <field>
+        <in_stream_name>Nom_Rue</in_stream_name>
+        <out_stream_name />
+        <use_regex>Y</use_regex>
+        <replace_string>\s+</replace_string>
+        <replace_by_string> </replace_by_string>
+        <set_empty_string>N</set_empty_string>
+        <whole_word>N</whole_word>
+        <case_sensitive>Y</case_sensitive>
+        <is_unicode>Y</is_unicode>
+      </field>
+      <field>
+        <in_stream_name>Code_Postal</in_stream_name>
+        <out_stream_name />
+        <use_regex>Y</use_regex>
+        <replace_string>\s+</replace_string>
+        <replace_by_string> </replace_by_string>
+        <set_empty_string>N</set_empty_string>
+        <whole_word>N</whole_word>
+        <case_sensitive>Y</case_sensitive>
+        <is_unicode>Y</is_unicode>
+      </field>
+      <field>
+        <in_stream_name>NB_KW_Jour</in_stream_name>
+        <out_stream_name />
+        <use_regex>Y</use_regex>
+        <replace_string>\s+</replace_string>
+        <replace_by_string> </replace_by_string>
+        <set_empty_string>N</set_empty_string>
+        <whole_word>N</whole_word>
+        <case_sensitive>Y</case_sensitive>
+        <is_unicode>Y</is_unicode>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>980</xloc>
+      <yloc>369</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>ReplaceString</type>
+    <name>Conformite - identifiants sans suffixe decimal</name>
+    <fields>
+      <field>
+        <in_stream_name>ID_Adr</in_stream_name>
+        <out_stream_name />
+        <use_regex>Y</use_regex>
+        <replace_string>^([0-9]+)\.0+$</replace_string>
+        <replace_by_string>$1</replace_by_string>
+        <set_empty_string>N</set_empty_string>
+        <whole_word>N</whole_word>
+        <case_sensitive>Y</case_sensitive>
+        <is_unicode>Y</is_unicode>
+      </field>
+      <field>
+        <in_stream_name>Code_Postal</in_stream_name>
+        <out_stream_name />
+        <use_regex>Y</use_regex>
+        <replace_string>^([0-9]+)\.0+$</replace_string>
+        <replace_by_string>$1</replace_by_string>
+        <set_empty_string>N</set_empty_string>
+        <whole_word>N</whole_word>
+        <case_sensitive>Y</case_sensitive>
+        <is_unicode>Y</is_unicode>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1270</xloc>
+      <yloc>369</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Homogeneite - voie majuscule sans accents</name>
+    <formulas>
+      <formula>
+        <field_name>Nom_Rue</field_name>
+        <formula>SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(UPPER([Nom_Rue]),"É","E"),"È","E"),"Ê","E"),"Ë","E"),"À","A"),"Â","A"),"Î","I"),"Ï","I"),"Ô","O"),"Ù","U"),"Û","U"),"Ç","C")</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field>Nom_Rue</replace_field>
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1560</xloc>
+      <yloc>369</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>ReplaceString</type>
+    <name>Homogeneite - retirer type initial de voie</name>
+    <fields>
+      <field>
+        <in_stream_name>Nom_Rue</in_stream_name>
+        <out_stream_name />
+        <use_regex>Y</use_regex>
+        <replace_string>^(RUE|BOULEVARD|PLACE|SQUARE|ALLEE|AVENUE|IMPASSE|CHEMIN)\s+</replace_string>
+        <replace_by_string />
+        <set_empty_string>Y</set_empty_string>
+        <whole_word>N</whole_word>
+        <case_sensitive>Y</case_sensitive>
+        <is_unicode>Y</is_unicode>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1850</xloc>
+      <yloc>369</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Homogeneite - numero texte entier</name>
+    <formulas>
+      <formula>
+        <field_name>N</field_name>
+        <formula>TEXT(VALUE([N]),"0")</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field>N</replace_field>
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>2140</xloc>
+      <yloc>369</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Conformite - corriger codes postaux</name>
+    <formulas>
+      <formula>
+        <field_name>Code_Postal</field_name>
+        <formula>IF(OR([Code_Postal]="750050"),"75005",[Code_Postal])</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field>Code_Postal</replace_field>
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>2430</xloc>
+      <yloc>369</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>ReplaceString</type>
+    <name>Conformite - separateur decimal</name>
+    <fields>
+      <field>
+        <in_stream_name>NB_KW_Jour</in_stream_name>
+        <out_stream_name />
+        <use_regex>N</use_regex>
+        <replace_string>,</replace_string>
+        <replace_by_string>.</replace_by_string>
+        <set_empty_string>N</set_empty_string>
+        <whole_word>N</whole_word>
+        <case_sensitive>Y</case_sensitive>
+        <is_unicode>Y</is_unicode>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>2720</xloc>
+      <yloc>369</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>SelectValues</type>
+    <name>Conformite - consommation numerique</name>
+    <fields>
+      <select_unspecified>Y</select_unspecified>
+      <meta>
+        <name>NB_KW_Jour</name>
+        <rename>NB_KW_Jour</rename>
+        <type>Number</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <storage_type />
+        <conversion_mask />
+        <date_format_lenient>N</date_format_lenient>
+        <lenient_string_to_number>N</lenient_string_to_number>
+        <decimal_symbol>.</decimal_symbol>
+        <grouping_symbol />
+      </meta>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3010</xloc>
+      <yloc>369</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Homogeneite - hypothese Wh vers kWh facteur 0.001</name>
+    <formulas>
+      <formula>
+        <field_name>NB_KW_Jour</field_name>
+        <formula>[NB_KW_Jour]*${PARIS_UNIT_FACTOR}</formula>
+        <value_type>1</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field>NB_KW_Jour</replace_field>
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3300</xloc>
+      <yloc>369</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>MemoryGroupBy</type>
+    <name>Unicite - compter par adresse</name>
+    <group>
+      <field>
+        <name>N</name>
+      </field>
+      <field>
+        <name>Nom_Rue</name>
+      </field>
+      <field>
+        <name>Code_Postal</name>
+      </field>
+    </group>
+    <fields>
+      <field>
+        <aggregate>occurrences</aggregate>
+        <subject>ligne</subject>
+        <type>COUNT_ALL</type>
+        <valuefield />
+      </field>
+    </fields>
+    <give_back_row>N</give_back_row>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3590</xloc>
+      <yloc>369</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>FilterRows</type>
+    <name>Unicite - releves repetes ?</name>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <operator>-</operator>
+        <leftvalue>occurrences</leftvalue>
+        <function>&gt;</function>
+        <value>
+          <name>constant</name>
+          <type>Integer</type>
+          <text>1</text>
+          <length>-1</length>
+          <precision>-1</precision>
+          <isnull>N</isnull>
+        </value>
+        <conditions />
+      </condition>
+    </compare>
+    <send_true_to>Oui - cle repetee</send_true_to>
+    <send_false_to>Non - cle unique</send_false_to>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3880</xloc>
+      <yloc>369</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Dummy</type>
+    <name>Oui - cle repetee</name>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>4170</xloc>
+      <yloc>369</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Dummy</type>
+    <name>Non - cle unique</name>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>4170</xloc>
+      <yloc>559</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>TextFileOutput</type>
+    <name>Ecrire cles repetees a verifier</name>
+    <compression>None</compression>
+    <create_parent_folder>Y</create_parent_folder>
+    <separator>;</separator>
+    <enclosure>"</enclosure>
+    <enclosure_forced>Y</enclosure_forced>
+    <enclosure_fix_disabled>N</enclosure_fix_disabled>
+    <header>Y</header>
+    <footer>N</footer>
+    <format>UNIX</format>
+    <encoding>UTF-8</encoding>
+    <fileNameInField>N</fileNameInField>
+    <ignore_fields>N</ignore_fields>
+    <file>
+      <name>${OUTPUT_DIR}/journaux/consommation_paris_cles_repetees.csv</name>
+      <do_not_open_new_file_init>N</do_not_open_new_file_init>
+      <extension />
+      <append>N</append>
+      <split>N</split>
+      <haspartno>N</haspartno>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <SpecifyFormat>N</SpecifyFormat>
+      <add_to_result_filenames>Y</add_to_result_filenames>
+      <pad>N</pad>
+      <fast_dump>N</fast_dump>
+    </file>
+    <fields>
+      <field>
+        <name>N</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Nom_Rue</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Code_Postal</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>occurrences</name>
+        <type>Integer</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>4460</xloc>
+      <yloc>369</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Journal - comparer avant et apres</name>
+    <formulas>
+      <formula>
+        <field_name>table_source</field_name>
+        <formula>"Consommation_Paris"</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>identifiant</field_name>
+        <formula>[ID_Adr]</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>final_ID_Adr</field_name>
+        <formula>IF(ISBLANK([ID_Adr]),"",[ID_Adr]&amp;"")</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>final_N</field_name>
+        <formula>IF(ISBLANK([N]),"",[N]&amp;"")</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>final_Nom_Rue</field_name>
+        <formula>IF(ISBLANK([Nom_Rue]),"",[Nom_Rue]&amp;"")</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>final_Code_Postal</field_name>
+        <formula>IF(ISBLANK([Code_Postal]),"",[Code_Postal]&amp;"")</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>final_NB_KW_Jour</field_name>
+        <formula>IF(ISBLANK([NB_KW_Jour]),"",[NB_KW_Jour]&amp;"")</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3590</xloc>
+      <yloc>559</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Normaliser</type>
+    <name>Journal - une correction par colonne</name>
+    <typefield>colonne</typefield>
+    <fields>
+      <field>
+        <name>original_ID_Adr</name>
+        <value>ID_Adr</value>
+        <norm>valeur_originale</norm>
+      </field>
+      <field>
+        <name>final_ID_Adr</name>
+        <value>ID_Adr</value>
+        <norm>valeur_finale</norm>
+      </field>
+      <field>
+        <name>original_N</name>
+        <value>N</value>
+        <norm>valeur_originale</norm>
+      </field>
+      <field>
+        <name>final_N</name>
+        <value>N</value>
+        <norm>valeur_finale</norm>
+      </field>
+      <field>
+        <name>original_Nom_Rue</name>
+        <value>Nom_Rue</value>
+        <norm>valeur_originale</norm>
+      </field>
+      <field>
+        <name>final_Nom_Rue</name>
+        <value>Nom_Rue</value>
+        <norm>valeur_finale</norm>
+      </field>
+      <field>
+        <name>original_Code_Postal</name>
+        <value>Code_Postal</value>
+        <norm>valeur_originale</norm>
+      </field>
+      <field>
+        <name>final_Code_Postal</name>
+        <value>Code_Postal</value>
+        <norm>valeur_finale</norm>
+      </field>
+      <field>
+        <name>original_NB_KW_Jour</name>
+        <value>NB_KW_Jour</value>
+        <norm>valeur_originale</norm>
+      </field>
+      <field>
+        <name>final_NB_KW_Jour</name>
+        <value>NB_KW_Jour</value>
+        <norm>valeur_finale</norm>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3880</xloc>
+      <yloc>559</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>FilterRows</type>
+    <name>Journal - valeur modifiee ?</name>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <operator>-</operator>
+        <leftvalue>valeur_originale</leftvalue>
+        <function>&lt;&gt;</function>
+        <rightvalue>valeur_finale</rightvalue>
+        <conditions />
+      </condition>
+    </compare>
+    <send_true_to>Oui - correction</send_true_to>
+    <send_false_to>Non - inchangee</send_false_to>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>4170</xloc>
+      <yloc>749</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Dummy</type>
+    <name>Oui - correction</name>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>4460</xloc>
+      <yloc>559</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Dummy</type>
+    <name>Non - inchangee</name>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>4460</xloc>
+      <yloc>749</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>Journal - facteur regle et statut</name>
+    <formulas>
+      <formula>
+        <field_name>facteur</field_name>
+        <formula>IF(AND([valeur_originale]="",OR([colonne]="NB_KW_Jour",[colonne]="Salair_Moyen")),"Completude",IF(OR([colonne]="Code_Postal",[colonne]="CSP",[colonne]="ID_CSP",[colonne]="ID_Adr",[colonne]="ID_Personne",[colonne]="Salaire_Min",[colonne]="Salaire_Max",[colonne]="Salair_Moyen"),"Conformite","Homogeneite"))</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>regle</field_name>
+        <formula>IF([colonne]="NB_KW_Jour","Facteur ${PARIS_UNIT_FACTOR}, hypothese Wh vers kWh non confirmee",IF(AND([valeur_originale]="",OR([colonne]="NB_KW_Jour",[colonne]="Salair_Moyen")),"Moyenne calculee sur les observations valides du flux",IF([colonne]="Adresse","Ville numero avec suffixe conserve et voie sans type initial",IF([colonne]="CSP","Codes S3, conserver les libelles inconnus",IF([colonne]="Code_Postal","Code postal texte corrige selon le perimetre","Normaliser format espaces casse ou identifiant")))))</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>statut</field_name>
+        <formula>IF([colonne]="NB_KW_Jour","hypothese_unite",IF(AND([valeur_originale]="",OR([colonne]="NB_KW_Jour",[colonne]="Salair_Moyen")),"estime","corrige"))</formula>
+        <value_type>2</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field />
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>4750</xloc>
+      <yloc>369</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>TextFileOutput</type>
+    <name>Ecrire journal corrections</name>
+    <compression>None</compression>
+    <create_parent_folder>Y</create_parent_folder>
+    <separator>;</separator>
+    <enclosure>"</enclosure>
+    <enclosure_forced>Y</enclosure_forced>
+    <enclosure_fix_disabled>N</enclosure_fix_disabled>
+    <header>Y</header>
+    <footer>N</footer>
+    <format>UNIX</format>
+    <encoding>UTF-8</encoding>
+    <fileNameInField>N</fileNameInField>
+    <ignore_fields>N</ignore_fields>
+    <file>
+      <name>${OUTPUT_DIR}/journaux/consommation_paris_corrections.csv</name>
+      <do_not_open_new_file_init>N</do_not_open_new_file_init>
+      <extension />
+      <append>N</append>
+      <split>N</split>
+      <haspartno>N</haspartno>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <SpecifyFormat>N</SpecifyFormat>
+      <add_to_result_filenames>Y</add_to_result_filenames>
+      <pad>N</pad>
+      <fast_dump>N</fast_dump>
+    </file>
+    <fields>
+      <field>
+        <name>table_source</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>identifiant</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>colonne</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>valeur_originale</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>valeur_finale</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>facteur</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>regle</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>statut</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>5040</xloc>
+      <yloc>369</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <transform>
+    <type>TextFileOutput</type>
+    <name>Ecrire table amelioree</name>
+    <compression>None</compression>
+    <create_parent_folder>Y</create_parent_folder>
+    <separator>;</separator>
+    <enclosure>"</enclosure>
+    <enclosure_forced>Y</enclosure_forced>
+    <enclosure_fix_disabled>N</enclosure_fix_disabled>
+    <header>Y</header>
+    <footer>N</footer>
+    <format>UNIX</format>
+    <encoding>UTF-8</encoding>
+    <fileNameInField>N</fileNameInField>
+    <ignore_fields>N</ignore_fields>
+    <file>
+      <name>${OUTPUT_DIR}/consommation_paris.csv</name>
+      <do_not_open_new_file_init>N</do_not_open_new_file_init>
+      <extension />
+      <append>N</append>
+      <split>N</split>
+      <haspartno>N</haspartno>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <SpecifyFormat>N</SpecifyFormat>
+      <add_to_result_filenames>Y</add_to_result_filenames>
+      <pad>N</pad>
+      <fast_dump>N</fast_dump>
+    </file>
+    <fields>
+      <field>
+        <name>ID_Adr</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>N</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Nom_Rue</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>Code_Postal</name>
+        <type>String</type>
+        <format />
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>NB_KW_Jour</name>
+        <type>Number</type>
+        <format>0.###############</format>
+        <length>-1</length>
+        <precision>-1</precision>
+        <decimal>.</decimal>
+        <nullif />
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+    </fields>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>3590</xloc>
+      <yloc>749</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <attributes />
+  </transform>
+  <order>
+    <hop>
+      <from>Lire Consommation_Paris</from>
+      <to>Garder valeurs originales</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Garder valeurs originales</from>
+      <to>Homogeneite - espaces exterieurs</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Homogeneite - espaces exterieurs</from>
+      <to>Homogeneite - espaces multiples</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Homogeneite - espaces multiples</from>
+      <to>Conformite - identifiants sans suffixe decimal</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Conformite - identifiants sans suffixe decimal</from>
+      <to>Homogeneite - voie majuscule sans accents</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Homogeneite - voie majuscule sans accents</from>
+      <to>Homogeneite - retirer type initial de voie</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Homogeneite - retirer type initial de voie</from>
+      <to>Homogeneite - numero texte entier</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Homogeneite - numero texte entier</from>
+      <to>Conformite - corriger codes postaux</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Conformite - corriger codes postaux</from>
+      <to>Conformite - separateur decimal</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Conformite - separateur decimal</from>
+      <to>Conformite - consommation numerique</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Conformite - consommation numerique</from>
+      <to>Homogeneite - hypothese Wh vers kWh facteur 0.001</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Homogeneite - hypothese Wh vers kWh facteur 0.001</from>
+      <to>Unicite - compter par adresse</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Unicite - compter par adresse</from>
+      <to>Unicite - releves repetes ?</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Unicite - releves repetes ?</from>
+      <to>Oui - cle repetee</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Unicite - releves repetes ?</from>
+      <to>Non - cle unique</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Oui - cle repetee</from>
+      <to>Ecrire cles repetees a verifier</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Homogeneite - hypothese Wh vers kWh facteur 0.001</from>
+      <to>Journal - comparer avant et apres</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Journal - comparer avant et apres</from>
+      <to>Journal - une correction par colonne</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Journal - une correction par colonne</from>
+      <to>Journal - valeur modifiee ?</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Journal - valeur modifiee ?</from>
+      <to>Oui - correction</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Journal - valeur modifiee ?</from>
+      <to>Non - inchangee</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Oui - correction</from>
+      <to>Journal - facteur regle et statut</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Journal - facteur regle et statut</from>
+      <to>Ecrire journal corrections</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Homogeneite - hypothese Wh vers kWh facteur 0.001</from>
+      <to>Ecrire table amelioree</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <notepads>
+    <notepad>
+      <note>CONSOMMATION PARIS - ÉTAPES ET RAISONS
+Source : feuille Consommation_Paris de Données.ods. Toutes les corrections restent dans cette chaine.
+1. Garder les valeurs originales. Nettoyer espaces, numéros et noms de voie pour préparer les jointures.
+2. Corriger 750050 en 75005 selon le périmètre retenu pour BROCA dans le projet.
+   Cette correction de l'exemple du projet ne confirme pas tous les codes postaux possibles.
+3. Lire la consommation comme un nombre, avec un point décimal. Un texte ne suffit pas pour calculer.
+4. Comparer Paris à Evry, puis appliquer PARIS_UNIT_FACTOR = 0.001 pour harmoniser l’échelle.
+   Un grand nombre ne prouve pas à lui seul que l'unité est Wh. Ce facteur est une hypothese explicite.
+5. Compter les répétitions sur numéro + voie + code postal. Les lister pour verification.
+6. Écrire le CSV et le journal. Cette première version ne supprime pas de ligne parisienne par IQR.
+Origine : rapport et décisions du groupe. La consommation annuelle est calculee plus tard : jour x 365.</note>
+      <markdown>N</markdown>
+      <notetype>GENERAL</notetype>
+      <fontname>Arial</fontname>
+      <fontsize>12</fontsize>
+      <fontbold>N</fontbold>
+      <fontitalic>N</fontitalic>
+      <fontcolorred>25</fontcolorred>
+      <fontcolorgreen>25</fontcolorgreen>
+      <fontcolorblue>25</fontcolorblue>
+      <backgroundcolorred>255</backgroundcolorred>
+      <backgroundcolorgreen>255</backgroundcolorgreen>
+      <backgroundcolorblue>255</backgroundcolorblue>
+      <bordercolorred>190</bordercolorred>
+      <bordercolorgreen>190</bordercolorgreen>
+      <bordercolorblue>190</bordercolorblue>
+      <xloc>35</xloc>
+      <yloc>25</yloc>
+      <width>1180</width>
+      <height>274</height>
+    </notepad>
+  </notepads>
+  <attributes />
+  <transform_error_handling />
+</pipeline>

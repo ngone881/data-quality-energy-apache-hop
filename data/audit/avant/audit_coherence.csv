@@ -1,0 +1,4 @@
+ID;Facteur;Source;Objet;Regle;Nb_OK;Nb_Total;Score;Detail;Phase;ID_Lancement;ID_Execution;Date_Heure;Pipeline;Version_Donnees
+M34;Cohérence;S1 Paris;Population.Adresse;ville de l'adresse = Paris;12;12;1.000;;avant;ffa38658-4881-4768-8540-8b9bc9d13aa5;7ba3a93d-30b6-4795-ba36-46e798101515;2026-12-02T12:04:23.340914Z;Evaluation_Coherence;sources
+M35;Cohérence;S2 Evry;Population.Adresse;ville de l'adresse = Evry-Courcouronnes;8;8;1.000;;avant;ffa38658-4881-4768-8540-8b9bc9d13aa5;7ba3a93d-30b6-4795-ba36-46e798101515;2026-12-02T12:04:23.340914Z;Evaluation_Coherence;sources
+M33;Cohérence;S3 CSP;CSP.Salaire_Min, Salaire_Moyen, Salaire_Max;Salaire_Min ≤ Salaire_Moyen ≤ Salaire_Max;5;5;1.000;;avant;ffa38658-4881-4768-8540-8b9bc9d13aa5;7ba3a93d-30b6-4795-ba36-46e798101515;2026-12-02T12:04:23.340914Z;Evaluation_Coherence;sources

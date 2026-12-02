@@ -1,0 +1,7 @@
+P_ID;P_Nom;P_Prenom;P_CSP;E_ID;E_Nom;E_Prenom;E_CSP;sim_nom;sim_prenom;decision
+5;Bernard;Sophie;3;BerSop;Bernard;Sophie;3;1.000;1.000;M
+6;Dubois;Karim;2;DubKar;Dubois;Karim;2;1.000;1.000;M
+2;Dupont;Julien;5;DupJul;Dupont;Julien;5;1.000;1.000;M
+3;Lefèvre;Amélie;4;LefAmé;Lefèvre;Amélie;4;1.000;1.000;M
+1;Martin;Claire;3;MarCla;Martin;Claire;3;1.000;1.000;M
+4;Moreau;Thomas;6;MorTho;Moreau;Thomas;6;1.000;1.000;M
