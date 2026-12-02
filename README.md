@@ -8,14 +8,14 @@ Projet du cours **Qualité des données** (Prof. Zoubida Kedad), Master 2 DataSc
 
 ## Objectif
 
-Deux sources (Paris et Evry) décrivent des personnes, leurs relevés de consommation d'énergie, leur catégorie socioprofessionnelle (CSP) et le découpage en IRIS. Le projet :
+Le projet part de quatre sources, soit six tables : S1 Paris et S2 Evry (pour chaque ville, une table Population et une table Consommation), S3 CSP (salaires par catégorie socioprofessionnelle) et S4 IRIS (rattachement des rues aux IRIS). Le projet :
 
 1. calcule trois tables cibles : consommation moyenne annuelle par IRIS à Paris, par IRIS à Evry, et par CSP ;
-2. **mesure** la qualité des sources avec 5 facteurs et 48 mesures ;
+2. **mesure** la qualité des sources et des tables cibles avec 5 facteurs et 2 contrôles complémentaires, soit 48 mesures ;
 3. **améliore** les données (une copie corrigée par table, les sources restent intactes) ;
 4. **mesure à nouveau** avec les mêmes règles, pour comparer avant et après.
 
-Tout le traitement est fait dans Apache Hop (pipelines et workflows), sans script externe.
+Tout le traitement s'exécute dans Apache Hop (pipelines et workflows), sans script externe.
 
 ## Résultats
 
@@ -24,55 +24,59 @@ Tout le traitement est fait dans Apache Hop (pipelines et workflows), sans scrip
 | Mesures sous 1 (sur 48) | 22 | 6 |
 | Mesures à 0 | 12 | 0 |
 
-Les 6 mesures restées sous 1 correspondent à des défauts qu'on ne peut pas corriger sans inventer d'information (adresses absentes, CSP hors référentiel, doublons potentiels non confirmés).
+Les 6 mesures restées sous 1 correspondent à des défauts qu'on ne peut pas corriger sans inventer d'information (adresses absentes, numéro 2bis sans relevé propre, CSP absentes de S3, rue VOLTAIRE absente du référentiel IRIS, doublons potentiels non confirmés).
 
 Le détail des 48 mesures, avant et après, est dans `data/audit/comparaison_detaillee.csv`.
 
 ## Facteurs de qualité mesurés
 
-Chaque mesure donne un score entre 0 et 1 (1 = aucun défaut). Une mesure est un facteur appliqué à une colonne précise, notée `Table.Colonne` (M01 à M48).
+Chaque mesure donne un score entre 0 et 1 (1 = aucun défaut). Une mesure applique la métrique d'un facteur ou d'un contrôle à une colonne précise, notée `Table.Colonne`, avec un identifiant de M01 à M48.
 
 | Facteur | Ce qui est vérifié | Score | Mesures |
 |---|---|---|---|
 | Complétude | la valeur est présente | lignes remplies / total des lignes | M01 à M14 |
 | Conformité | bon format ou bon domaine | valeurs au bon format / valeurs remplies | M15 à M25 |
-| Unicité | une clé n'apparaît qu'une fois | clés différentes / total des lignes | M26 à M32 |
+| Unicité | une clé n'apparaît qu'une fois ; M32 signale en plus les personnes semblables entre Paris et Evry, sans rien supprimer | clés différentes / total des lignes | M26 à M32 |
 | Cohérence | règle entre colonnes d'une ligne | lignes qui respectent la règle / lignes remplies | M33 à M35 |
-| Homogénéité | Paris et Evry à la même échelle | 1 si médiane Paris / médiane Evry est entre 0,1 et 10, sinon 0 | M36, M37 |
+| Homogénéité | Paris et Evry à la même échelle et la même granularité | M36 : 1 si médiane Paris / médiane Evry est entre 0,1 et 10, sinon 0 ; M37 : 1 si la part d'adresses avec code postal est la même dans les deux villes, sinon 0 | M36, M37 |
 
-Deux **contrôles complémentaires** s'ajoutent :
+Deux **contrôles complémentaires** s'ajoutent. Les facteurs testent chaque table séparément ; ces contrôles repèrent ce qu'ils ne voient pas : une valeur remplie et bien formatée mais irréaliste, une jointure qui échoue entre deux tables, une table cible incomplète.
 
-- **plausibilité** (pipeline `Evaluation_Exactitude`) : consommations dans [1 ; 50] kWh/jour (M38, M39) et moyennes des cibles dans [365 ; 18 250] kWh/an (M48) ;
-- **données calculées** : taux de jointure (M40 à M44) et couverture des tables cibles (M45 à M47).
+| Contrôle | Ce qui est vérifié | Score | Mesures |
+|---|---|---|---|
+| Plausibilité (pipeline `Evaluation_Exactitude`) | la valeur est dans un intervalle réaliste : [1 ; 50] kWh/jour pour les relevés, [365 ; 18 250] kWh/an pour les moyennes des cibles | valeurs dans l'intervalle / valeurs testées | M38, M39, M48 |
+| Données calculées : jointures | chaque ligne trouve sa correspondance (relevé → IRIS, personne → relevé, personne → CSP) | lignes reliées / lignes testées | M40 à M44 |
+| Données calculées : couverture | chaque table cible contient tous les IRIS de la ville et toutes les CSP de S3 | IRIS ou CSP présents / IRIS ou CSP attendus | M45 à M47 |
 
 ## Principales corrections
 
 | Défaut | Correction |
 |---|---|
 | Consommations de Paris environ 1 000 fois plus élevées qu'à Evry | hypothèse d'une unité en Wh, conversion en kWh (facteur 0,001) |
-| Noms de rue d'Evry avec le type de voie, jointure IRIS impossible | normalisation des noms de rue |
-| CSP de Paris en libellés au lieu de codes | traduction en codes à l'aide de la table CSP |
+| Noms de rue d'Evry avec le type de voie, jointure IRIS impossible | suppression du type de voie, noms en majuscules sans accents |
+| Codes postaux mal formés (750050 à Paris ; 9100000, 910000, 91000a à Evry) | correction au format attendu (750050 devient 75005) |
+| CSP de Paris en libellés au lieu de codes | remplacement de chaque libellé par son code de S3 |
 | Rue BROCA rattachée à deux IRIS | rattachement selon le référentiel IRIS et le code postal (Val de Grace 1) |
 | Valeur de 548 kWh/jour à Evry | isolée par la règle IQR (borne 41,41) et tracée dans un journal |
 | 5 consommations vides, 1 salaire moyen vide | valeurs estimées, signalées comme estimées |
-| 6 personnes semblables entre Paris et Evry | listées pour vérification, **aucune suppression** sans preuve |
+| 6 paires de personnes semblables entre Paris et Evry | listées pour vérification, **aucune suppression** sans preuve |
 
 Chaque correction est tracée dans `data/ameliore/journaux/`.
 
 ## Organisation du dépôt
 
 ```
-projet_qd2/
+data-quality-energy-apache-hop/
 ├── project-config.json          configuration du projet Hop
 ├── metadata/                    configurations d'exécution "local"
 ├── workflows/
 │   ├── projet_complet.hwf       évaluation avant, amélioration, évaluation après
 │   ├── evaluation.hwf           lance les 7 workflows d'évaluation
 │   ├── amelioration.hwf         lance les 6 pipelines d'amélioration et la recherche de doublons
-│   └── facteurs/                un workflow par facteur (wf_completude.hwf, ...)
+│   └── facteurs/                un workflow par facteur et par contrôle (7 : wf_completude.hwf, ...)
 ├── pipelines/
 │   ├── calcul/                  calcul des 3 tables cibles
-│   ├── evaluation/              un pipeline par facteur (Evaluation_*.hpl)
+│   ├── evaluation/              un pipeline par facteur et par contrôle (7 : Evaluation_*.hpl)
 │   └── amelioration/            un pipeline par table + Verifier_Doublons_Potentiels.hpl
 └── data/
     ├── sources/                 données brutes (Données.ods et 6 CSV), jamais modifiées
@@ -86,12 +90,12 @@ Les dossiers `_version_initiale*` conservent les premières versions des pipelin
 
 ## Exécuter le projet
 
-Prérequis : Apache Hop 2.x.
+Prérequis : Apache Hop.
 
 1. Cloner le dépôt.
 2. Enregistrer le dossier comme projet Hop, depuis l'interface (bouton projet de la barre du bas) ou en ligne de commande :
    ```bash
-   ./hop-conf.sh --project-create --project projet_qd --project-home /chemin/vers/projet_qd2
+   ./hop-conf.sh --project-create --project projet_qd --project-home /chemin/vers/data-quality-energy-apache-hop
    ```
 3. Sélectionner le projet et la configuration d'exécution `local`.
 4. Ouvrir `workflows/projet_complet.hwf` et le lancer.
@@ -111,11 +115,13 @@ Les mêmes pipelines d'évaluation tournent avant et après : seuls `PHASE` et `
 
 ## Historique des mesures
 
-`data/audit/historique.csv` est écrit en ajout. Chaque ligne garde l'identifiant du lancement, l'identifiant de l'exécution, la date (UTC), le pipeline, la phase et le score. Il implémente le métamodèle Métrique / Exécution / Résultat. Ne pas lancer deux évaluations en même temps sur le même historique.
+`data/audit/historique.csv` est écrit en ajout : chaque exécution ajoute ses lignes sans effacer les précédentes. Chaque ligne garde l'identifiant du lancement, l'identifiant de l'exécution, la date (UTC), le pipeline, la phase et le score. Les fichiers `data/audit/avant` et `data/audit/apres` gardent le dernier résultat de chaque phase.
+
+Ce stockage en CSV conserve les informations du métamodèle proposé dans le rapport (Métrique, Exécution, Résultat) ; leur séparation en trois tables relationnelles serait une évolution. Ne pas lancer deux évaluations en même temps sur le même historique.
 
 ## Limites
 
 - L'unité de Paris (Wh) est une hypothèse déduite de la comparaison avec Evry, pas une information du fichier.
 - Les intervalles de plausibilité sont des ordres de grandeur de travail, pas des normes physiques.
 - Les 6 paires de personnes semblables entre Paris et Evry ne sont pas confirmées (homonymes possibles).
-- 4 adresses d'Evry et 2 CSP hors référentiel restent sans correction, faute d'information.
+- 4 adresses d'Evry, 2 CSP absentes de S3 (Etudiant, Retraitée) et la rue VOLTAIRE absente du référentiel IRIS restent sans correction, faute d'information.
